@@ -1,173 +1,173 @@
 {
  "sursa": "Registrul Comisiei Europene, pagina inițiativei ECI(2026)000006: https://citizens-initiative.europa.eu/initiatives/details/2026/000006_ro",
  "nota": "Cifrele nu au fost verificate de autoritățile naționale responsabile (mențiunea registrului).",
- "actualizare": "2026-11-13T22:20",
- "actualizare_text": "13 noiembrie 2026, ora 22:20",
- "citit_la": "2026-11-13",
+ "actualizare": "2026-12-02T12:25",
+ "actualizare_text": "2 decembrie 2026, ora 12:25",
+ "citit_la": "2026-12-02",
  "macheta_data": "12 noiembrie 2026",
  "tinta": 1000000,
- "total": 74871,
+ "total": 86077,
  "tari": [
   {
    "cod": "AT",
    "tara": "Austria",
-   "semnaturi": 2396,
+   "semnaturi": 2699,
    "prag": 14400
   },
   {
    "cod": "BE",
    "tara": "Belgia",
-   "semnaturi": 6651,
+   "semnaturi": 8408,
    "prag": 15840
   },
   {
    "cod": "BG",
    "tara": "Bulgaria",
-   "semnaturi": 364,
+   "semnaturi": 405,
    "prag": 12240
   },
   {
    "cod": "CY",
    "tara": "Cipru",
-   "semnaturi": 55,
+   "semnaturi": 61,
    "prag": 4320
   },
   {
    "cod": "HR",
    "tara": "Croația",
-   "semnaturi": 342,
+   "semnaturi": 417,
    "prag": 8640
   },
   {
    "cod": "CZ",
    "tara": "Cehia",
-   "semnaturi": 1234,
+   "semnaturi": 1347,
    "prag": 15120
   },
   {
    "cod": "DK",
    "tara": "Danemarca",
-   "semnaturi": 2059,
+   "semnaturi": 2190,
    "prag": 10800
   },
   {
    "cod": "EE",
    "tara": "Estonia",
-   "semnaturi": 319,
+   "semnaturi": 350,
    "prag": 5040
   },
   {
    "cod": "FI",
    "tara": "Finlanda",
-   "semnaturi": 1886,
+   "semnaturi": 2097,
    "prag": 10800
   },
   {
    "cod": "FR",
    "tara": "Franța",
-   "semnaturi": 7786,
+   "semnaturi": 10282,
    "prag": 58320
   },
   {
    "cod": "DE",
    "tara": "Germania",
-   "semnaturi": 13989,
+   "semnaturi": 16064,
    "prag": 69120
   },
   {
    "cod": "GR",
    "tara": "Grecia",
-   "semnaturi": 455,
+   "semnaturi": 511,
    "prag": 15120
   },
   {
    "cod": "IE",
    "tara": "Irlanda",
-   "semnaturi": 2736,
+   "semnaturi": 2912,
    "prag": 10080
   },
   {
    "cod": "IT",
    "tara": "Italia",
-   "semnaturi": 2458,
+   "semnaturi": 3025,
    "prag": 54720
   },
   {
    "cod": "LV",
    "tara": "Letonia",
-   "semnaturi": 601,
+   "semnaturi": 626,
    "prag": 6480
   },
   {
    "cod": "LT",
    "tara": "Lituania",
-   "semnaturi": 361,
+   "semnaturi": 397,
    "prag": 7920
   },
   {
    "cod": "LU",
    "tara": "Luxemburg",
-   "semnaturi": 463,
+   "semnaturi": 627,
    "prag": 4320
   },
   {
    "cod": "MT",
    "tara": "Malta",
-   "semnaturi": 65,
+   "semnaturi": 68,
    "prag": 4320
   },
   {
    "cod": "PL",
    "tara": "Polonia",
-   "semnaturi": 4806,
+   "semnaturi": 5104,
    "prag": 38160
   },
   {
    "cod": "PT",
    "tara": "Portugalia",
-   "semnaturi": 1244,
+   "semnaturi": 1418,
    "prag": 15120
   },
   {
    "cod": "RO",
    "tara": "România",
-   "semnaturi": 1413,
+   "semnaturi": 1691,
    "prag": 23760
   },
   {
    "cod": "SK",
    "tara": "Slovacia",
-   "semnaturi": 494,
+   "semnaturi": 715,
    "prag": 10800
   },
   {
    "cod": "SI",
    "tara": "Slovenia",
-   "semnaturi": 281,
+   "semnaturi": 315,
    "prag": 6480
   },
   {
    "cod": "ES",
    "tara": "Spania",
-   "semnaturi": 5008,
+   "semnaturi": 5382,
    "prag": 43920
   },
   {
    "cod": "SE",
    "tara": "Suedia",
-   "semnaturi": 5657,
+   "semnaturi": 6111,
    "prag": 15120
   },
   {
    "cod": "NL",
    "tara": "Țările de Jos",
-   "semnaturi": 11176,
+   "semnaturi": 12167,
    "prag": 22320
   },
   {
    "cod": "HU",
    "tara": "Ungaria",
-   "semnaturi": 572,
+   "semnaturi": 688,
    "prag": 15120
   }
  ]

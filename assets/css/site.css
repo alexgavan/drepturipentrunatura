@@ -2128,3 +2128,9 @@ html { text-size-adjust: 100%; }
 @media (max-width: 760px) {
   .people .org .org-rol { grid-column: 2; font-size: .82rem; line-height: 1.4; margin: 0; }
 }
+
+/* v226: numele fondatorului ultimul în caseta inițiatorului, ca la partenerii din România */
+.org-dublu .org-registru + .org-persoana { position: relative; z-index: 1; margin-top: .35rem; color: color-mix(in srgb, var(--paper) 82%, transparent); }
+@media (max-width: 760px) {
+  .people .org-dublu .org-registru + .org-persoana { grid-column: 2; margin-top: .15rem; }
+}

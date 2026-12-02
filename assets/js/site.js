@@ -1135,7 +1135,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
 (function () {
   var mq = window.matchMedia('(max-width: 760px)');
   var redus = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  Array.prototype.forEach.call(document.querySelectorAll('.rights, .keeps-cards, .steps.steps-4, .lessons, .docs-strip .docs, #drumul .timeline, .sign-steps, .faq-group > .toggles, .patterns'), function (r) {
+  Array.prototype.forEach.call(document.querySelectorAll('.rights, .keeps-cards, .steps.steps-4, .lessons, .docs-strip .docs, #drumul .timeline, .sign-steps, .faq-group > .toggles, .patterns, .band-castig .gains'), function (r) {
     var items = Array.prototype.slice.call(r.children);
     if (items.length < 2) return;
     var nav = document.createElement('div'); nav.className = 'swipe-nav'; nav.setAttribute('aria-hidden', 'true');

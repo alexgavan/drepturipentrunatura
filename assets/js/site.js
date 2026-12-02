@@ -1,5 +1,8 @@
-// v169 (T79): „de” după numerale (1 596 de semnături, 1 413 semnături)
-function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : ''; }
+// v220: pagina în engleză (src/en/body.html) folosește același script; T('ro', 'en') alege textul după limba paginii.
+var RFN_EN = document.documentElement.lang === 'en';
+function T(ro, en) { return RFN_EN ? en : ro; }
+// v169 (T79): „de” după numerale (1 596 de semnături, 1 413 semnături); în engleză, nimic
+function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : ''; }
 (function () {
   'use strict';
   var header = document.getElementById('antet');
@@ -46,7 +49,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     if (!menu || menu.hidden) return;
     menu.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Deschide meniul');
+    toggle.setAttribute('aria-label', T('Deschide meniul', 'Open the menu'));
     header.classList.remove('is-open');
   }
   if (toggle && menu) {
@@ -54,7 +57,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
       if (menu.hidden) {
         menu.hidden = false;
         toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Închide meniul');
+        toggle.setAttribute('aria-label', T('Închide meniul', 'Close the menu'));
         header.classList.add('is-open');
       } else {
         closeMenu();
@@ -115,9 +118,9 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
         bara.classList.toggle('is-direct', langaSemnare);
         if (a && langaSemnare && mare) {
           a.href = mare.href; a.target = '_blank'; a.rel = 'noopener';
-          a.innerHTML = 'Semnează pe site-ul Comisiei <span aria-hidden="true">↗</span>';
+          a.innerHTML = T('Semnează pe site-ul Comisiei', 'Sign on the Commission’s website') + ' <span aria-hidden="true">↗</span>';
         } else if (a) {
-          a.href = '#semneaza'; a.removeAttribute('target'); a.removeAttribute('rel'); a.textContent = 'Semnează';
+          a.href = '#semneaza'; a.removeAttribute('target'); a.removeAttribute('rel'); a.textContent = T('Semnează', 'Sign');
         }
       }
     }
@@ -137,7 +140,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     var cuPlus = lista.hasAttribute('data-un-rand-plus');
     btn.className = cuPlus ? 'plus-btn' : 'btn btn-outline btn-small';
     btn.setAttribute('aria-expanded', 'false');
-    var textInchis = lista.getAttribute('data-un-rand-text') || 'Vezi toate';
+    var textInchis = lista.getAttribute('data-un-rand-text') || T('Vezi toate', 'See all');
     var minim = parseInt(lista.getAttribute('data-un-rand-min') || '0', 10) || 0;   // v163: primele N rămân la vedere
     if (cuPlus) btn.setAttribute('aria-label', textInchis);
     var p = document.createElement('p');
@@ -160,8 +163,8 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     btn.addEventListener('click', function () {
       deschis = !deschis;
       btn.setAttribute('aria-expanded', deschis ? 'true' : 'false');
-      if (cuPlus) { btn.textContent = deschis ? '−' : '+'; btn.setAttribute('aria-label', deschis ? 'Arată mai puține' : textInchis); }
-      else btn.textContent = deschis ? 'Arată mai puține' : textInchis;
+      if (cuPlus) { btn.textContent = deschis ? '−' : '+'; btn.setAttribute('aria-label', deschis ? T('Arată mai puține', 'Show fewer') : textInchis); }
+      else btn.textContent = deschis ? T('Arată mai puține', 'Show fewer') : textInchis;
       aseaza();
       if (!deschis) lista.scrollIntoView({ block: 'nearest' });
       try { window.dispatchEvent(new Event('resize')); } catch (e) {}   // v153: fotografia din bandă se potrivește noii înălțimi
@@ -181,7 +184,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
       var deschide = toate.getAttribute('aria-expanded') !== 'true';
       intrebari.forEach(function (d) { d.open = deschide; });
       toate.setAttribute('aria-expanded', deschide ? 'true' : 'false');
-      toate.textContent = deschide ? 'Închide toate' : 'Deschide toate';
+      toate.textContent = deschide ? T('Închide toate', 'Close all') : T('Deschide toate', 'Open all');
     });
   }
   function dinAdresa() {
@@ -207,20 +210,20 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     var b = bloc._plusBtn;
     b.setAttribute('aria-expanded', deschis ? 'true' : 'false');
     b.textContent = deschis ? '−' : '+';
-    b.setAttribute('aria-label', bloc._plusEticheta ? (deschis ? 'Mai puțin ' : 'Mai mult ') + bloc._plusEticheta : (deschis ? 'Mai puțin: ' : 'Mai mult: ') + bloc._plusNume);
+    b.setAttribute('aria-label', bloc._plusEticheta ? (deschis ? T('Mai puțin ', 'Less ') : T('Mai mult ', 'More ')) + bloc._plusEticheta : (deschis ? T('Mai puțin: ', 'Less: ') : T('Mai mult: ', 'More: ')) + bloc._plusNume);
     if (bloc._plusGrup) actualizeazaGrup(bloc._plusGrup);
   }
   function actualizeazaGrup(grup) {
     if (!grup._plusTool) return;
     var toate = grup._plusBlocuri.every(function (b) { return b._plusBtn.getAttribute('aria-expanded') === 'true'; });
-    grup._plusTool.textContent = toate ? 'Închide toate' : 'Deschide toate';
+    grup._plusTool.textContent = toate ? T('Închide toate', 'Close all') : T('Deschide toate', 'Open all');
     grup._plusTool.setAttribute('aria-expanded', toate ? 'true' : 'false');
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-plus]'), function (bloc) {
     var corpuri = Array.prototype.filter.call(bloc.querySelectorAll('.plus-body'), function (el) { return el.closest('[data-plus]') === bloc; });
     if (!corpuri.length) return;
     var titlu = bloc.querySelector('.step-title, h3, .lesson-rule, .gain-title, .doc-title') || bloc.querySelector('.lead');
-    bloc._plusNume = ((bloc.querySelector('h3, .lesson-rule, .gain-title, .doc-title') || {}).textContent || 'acest text').trim().replace(/:$/, '');
+    bloc._plusNume = ((bloc.querySelector('h3, .lesson-rule, .gain-title, .doc-title') || {}).textContent || T('acest text', 'this text')).trim().replace(/:$/, '');
     bloc._plusEticheta = bloc.getAttribute('data-plus-eticheta') || '';   // v169 (T82)
     bloc._plusCorpuri = corpuri;
     var ids = corpuri.map(function (el) { if (!el.id) el.id = 'plus-' + (++n); return el.id; });
@@ -519,8 +522,9 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   });
   var fasie = document.createElement('div');
   fasie.className = 'back-strip'; fasie.setAttribute('role', 'status'); fasie.hidden = true;
-  fasie.innerHTML = '<p class="back-text"><strong>Ai semnat? Mulțumim!</strong> Acum adu încă un om:</p>' +
-    '<button type="button" class="back-close" aria-label="Închide">×</button>';
+  fasie.innerHTML = T('<p class="back-text"><strong>Ai semnat? Mulțumim!</strong> Acum adu încă un om:</p>',
+                      '<p class="back-text"><strong>Have you signed? Thank you!</strong> Now bring one more person:</p>') +
+    '<button type="button" class="back-close" aria-label="' + T('Închide', 'Close') + '">×</button>';
   var copie = share.cloneNode(true), et = copie.querySelector('.share-label');
   if (et) et.remove();
   fasie.insertBefore(copie, fasie.querySelector('.back-close'));
@@ -529,7 +533,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     var lv = document.createElement('a');
     lv.className = 'back-voice'; lv.href = '#voce';
     lv.addEventListener('click', function () { fasie.hidden = true; });
-    lv.textContent = 'Tu a cui voce ești? Fă-ți imaginea „Sunt vocea…” →';
+    lv.textContent = T('Tu a cui voce ești? Fă-ți imaginea „Sunt vocea…” →', 'Whose voice are you? Make your ‘I am the voice of…’ image →');
     fasie.insertBefore(lv, fasie.querySelector('.back-close'));
   }
   document.body.appendChild(fasie);
@@ -552,14 +556,14 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
       copy.hidden = false;
       copy.addEventListener('click', function () {
         navigator.clipboard.writeText(url).then(function () {
-          var t = copy.textContent; copy.textContent = 'Link copiat'; setTimeout(function () { copy.textContent = t; }, 2000);
+          var t = copy.textContent; copy.textContent = T('Link copiat', 'Link copied'); setTimeout(function () { copy.textContent = t; }, 2000);
         }).catch(function () {});
       });
     }
     // numai pe telefoane și tablete: pe calculator, meniul sistemului e neclar (Alex, 18.11.2026)
     if (nat && navigator.share && window.matchMedia('(pointer: coarse)').matches) {
       nat.hidden = false;
-      nat.addEventListener('click', function () { navigator.share({ title: 'Drepturi pentru Natură', text: text, url: url }).catch(function () {}); });
+      nat.addEventListener('click', function () { navigator.share({ title: T('Drepturi pentru Natură', 'Rights for Nature'), text: text, url: url }).catch(function () {}); });
     }
   });
 })();
@@ -575,7 +579,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     .filter(function (x) { return document.getElementById(x[0]); });
   if (!lista.length) return;
   // coloana de puncte
-  var rail = document.createElement('nav'); rail.className = 'section-rail'; rail.setAttribute('aria-label', 'Secțiunile paginii, puncte');
+  var rail = document.createElement('nav'); rail.className = 'section-rail'; rail.setAttribute('aria-label', T('Secțiunile paginii, puncte', 'Page sections, dots'));
   lista.forEach(function (x) {
     var a = document.createElement('a'); a.href = '#' + x[0]; a.className = 'rail-link'; a.setAttribute('data-sec', x[0]);
     a.innerHTML = '<span class="nav-dot" aria-hidden="true"></span><span class="nav-label"></span>';
@@ -586,15 +590,15 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   // foaia de pe telefon: aceeași listă ca meniul de sus
   var bar = document.getElementById('bara-semneaza');
   var sheet = document.createElement('div'); sheet.className = 'section-sheet'; sheet.id = 'foaie-sectiuni'; sheet.hidden = true;
-  var nav = document.createElement('nav'); nav.setAttribute('aria-label', 'Secțiunile paginii, de jos');
-  nav.innerHTML = '<p class="sheet-title">Mergi la</p>';
+  var nav = document.createElement('nav'); nav.setAttribute('aria-label', T('Secțiunile paginii, de jos', 'Page sections, at the bottom'));
+  nav.innerHTML = '<p class="sheet-title">' + T('Mergi la', 'Go to') + '</p>';
   nav.appendChild(sursa.cloneNode(true));
   sheet.appendChild(nav);
   document.body.appendChild(sheet);
   if (bar) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sheet-toggle';
     b.setAttribute('aria-controls', 'foaie-sectiuni'); b.setAttribute('aria-expanded', 'false');
-    b.innerHTML = '<span aria-hidden="true">☰</span>'; b.setAttribute('aria-label', 'Secțiunile paginii'); b.title = 'Secțiunile paginii';
+    b.innerHTML = '<span aria-hidden="true">☰</span>'; b.setAttribute('aria-label', T('Secțiunile paginii', 'Page sections')); b.title = T('Secțiunile paginii', 'Page sections');
     bar.insertBefore(b, bar.firstChild);
     var inchide = function () { sheet.hidden = true; b.setAttribute('aria-expanded', 'false'); };
     b.addEventListener('click', function () { var d = sheet.hidden; sheet.hidden = !d; b.setAttribute('aria-expanded', d ? 'true' : 'false'); });
@@ -633,7 +637,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   var URL = 'https://raw.githubusercontent.com/alexgavan/drepturipentrunatura/main/data/contor.json';
   if (!window.fetch) return;
   var nr = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
-  var pct = function (a, b) { return (a / b * 100).toFixed(1).replace('.', ',') + '\u00a0%'; };
+  var pct = function (a, b) { return RFN_EN ? (a / b * 100).toFixed(1) + '%' : (a / b * 100).toFixed(1).replace('.', ',') + '\u00a0%'; };   // v220: „7.1%” în engleză
   var num = function (t) { return parseInt(String(t).replace(/\D/g, ''), 10); };
   var gata = function () {
     document.documentElement.setAttribute('data-contor', 'gata');
@@ -650,7 +654,11 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     var ora = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     var luni = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
     var cand = zi(d) === zi(azi) ? 'azi la ' + ora : zi(d) === zi(ieri) ? 'ieri la ' + ora : 'pe ' + d.getDate() + ' ' + luni[d.getMonth()] + ', la ' + ora;
-    t.textContent = 'Actualizat ' + cand + ', din registrul Comisiei Europene.';
+    if (RFN_EN) {   // v220
+      var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      cand = zi(d) === zi(azi) ? 'today at ' + ora : zi(d) === zi(ieri) ? 'yesterday at ' + ora : 'on ' + d.getDate() + ' ' + months[d.getMonth()] + ', at ' + ora;
+    }
+    t.textContent = T('Actualizat ', 'Updated ') + cand + T(', din registrul Comisiei Europene.', ', from the European Commission’s register.');
     el.hidden = false;
   };
   fetch(URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
@@ -664,7 +672,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
       if (b) { b.setAttribute('data-final', nr(v)); b.textContent = nr(v); }
       if (fill) fill.style.setProperty('--p', Math.min(100, v / din * 100).toFixed(2) + '%');
       if (nota) nota.textContent = pct(v, din) + ' ' + m.getAttribute('data-nota');
-      if (tr) tr.setAttribute('aria-label', m.getAttribute('data-nume') + ': ' + nr(v) + ' ' + deNr(v) + 'semnături din ' + m.getAttribute('data-aria') + nr(din) + ', adică ' + pct(v, din));
+      if (tr) tr.setAttribute('aria-label', m.getAttribute('data-nume') + ': ' + nr(v) + ' ' + deNr(v) + T('semnături din ', 'signatures out of ') + m.getAttribute('data-aria') + nr(din) + T(', adică ', ', that is ') + pct(v, din));
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-contor-nr]'), function (el) {
       var v = d[el.getAttribute('data-contor-nr')]; if (typeof v === 'number') el.textContent = nr(v);
@@ -693,7 +701,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   var C = { indigo: '#2C367E', yellow: '#FFF278', orange: '#FF774A', paper: '#ffffff' };
   var FD = '"RFN Display", "Archivo", "Helvetica Neue", Arial, sans-serif';
   var FM = '"RFN Mono", "Space Mono", ui-monospace, Menlo, monospace';
-  var SITE = 'drepturipentrunatura.ro';
+  var SITE = T('drepturipentrunatura.ro', 'drepturipentrunatura.ro/en');
   var st = { mod: 'profil', format: 'postare',
              poza: { profil: null, postare: null },
              ultima: { profil: null, postare: null },   // v115: poza scoasă cu „Fără poză”, ca să poată fi pusă la loc
@@ -736,14 +744,14 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
 
   function locul() {
     var v = (inLoc.value || '').replace(/\s+/g, ' ').trim();
-    return v || 'naturii';
+    return v || T('naturii', 'nature');
   }
   // v157 (Alex, 22.11.2026): când locul e „naturii”, întrebarea îl include și pe cel care primește imaginea;
   // la un loc anume rămâne „Tu a cui voce ești?” (locul e scris liber, poate fi și la plural).
   function intrebare() {
-    return /^naturii$/i.test(locul()) ? 'Îi dai și tu voce?' : 'Tu a cui voce ești?';
+    return locul().toLowerCase() === T('naturii', 'nature') ? T('Îi dai și tu voce?', 'Will you give it a voice too?') : T('Tu a cui voce ești?', 'Whose voice are you?');
   }
-  function mari(s) { try { return s.toLocaleUpperCase('ro-RO'); } catch (e) { return s.toUpperCase(); } }
+  function mari(s) { try { return s.toLocaleUpperCase(T('ro-RO', 'en-GB')); } catch (e) { return s.toUpperCase(); } }
   function dim() {
     if (st.mod === 'profil') return [1080, 1080];
     return st.format === 'story' ? [1080, 1920] : [1080, 1350];
@@ -798,10 +806,10 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     ctx.restore();
     var rText = c - inel / 2;
     ctx.save(); ctx.lineWidth = inel; ctx.strokeStyle = C.yellow; ctx.beginPath(); ctx.arc(c, c, rText, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    var jos = mari(aSemnat() ? 'Am semnat · ' + intrebare() : intrebare()), spJos = 4;
+    var jos = mari(aSemnat() ? T('Am semnat · ', 'I signed · ') + intrebare() : intrebare()), spJos = 4;
     ctx.font = '700 40px ' + FM;
     var latJosEst = Array.from(jos).reduce(function (a, ch) { return a + ctx.measureText(ch).width + spJos; }, 0);
-    var sus = mari('Sunt vocea ' + locul()), spSus = 3;
+    var sus = mari(T('Sunt vocea ', 'I am the voice of ') + locul()), spSus = 3;
     var mSus = marimeArc(sus, '700 {m}px ' + FD, Math.min(rText * 4.1, 2 * Math.PI * rText - latJosEst - 160), 76, 30, spSus);
     var latSus = arc(sus, c, c, rText, -Math.PI / 2, '700 ' + mSus + 'px ' + FD, C.indigo, false, spSus);
     var latJos = arc(jos, c, c, rText, Math.PI / 2, '700 40px ' + FM, C.indigo, true, spJos);
@@ -845,7 +853,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     // de jos în sus: adresa, linia, locul, „Sunt vocea”
     var y = H - jos;
     ctx.fillStyle = C.paper; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.font = '700 30px ' + FM; ctx.fillText('Semnează pe ' + SITE, m, y);
+    ctx.font = '700 30px ' + FM; ctx.fillText(T('Semnează pe ', 'Sign at ') + SITE, m, y);
     y -= 50; ctx.font = '600 46px ' + FD; ctx.fillText(intrebare(), m, y);
     y -= 50; ctx.fillStyle = C.yellow; ctx.fillRect(m, y, maxLat, 4);
     var loc = mari(locul()), mar = 190, rez;
@@ -855,8 +863,8 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     for (var i = rez.r.length - 1; i >= 0; i--) { ctx.fillText(rez.r[i], m - mar * .04, y); y -= lh; }
     y += lh - mar * .82 - 30;
     ctx.fillStyle = C.paper; ctx.font = '700 54px ' + FM;
-    ctx.fillText(mari('Sunt vocea'), m, y);
-    if (aSemnat()) { ctx.fillStyle = C.yellow; ctx.font = '700 34px ' + FM; ctx.fillText(mari('Am semnat'), m, y - 76); }
+    ctx.fillText(mari(T('Sunt vocea', 'I am the voice of')), m, y);
+    if (aSemnat()) { ctx.fillStyle = C.yellow; ctx.font = '700 34px ' + FM; ctx.fillText(mari(T('Am semnat', 'I signed')), m, y - 76); }
   }
 
   function desen() {
@@ -869,6 +877,11 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   }
 
   function textPostare() {
+    if (RFN_EN) return 'I am the voice of ' + locul() + '.\n\n' +   // v220
+      'A river cannot say what is happening to it. Nor can a forest.\n\n' +
+      (aSemnat() ? 'I signed' : 'I support') + ' the European citizens’ initiative ‘Rights for Nature’, which calls for a European Union law under which nature has rights and people to defend it.\n\n' +
+      (aSemnat() ? 'Sign too, it takes a minute: ' : 'Sign, it takes a minute: ') + SITE + '\n\n' +
+      intrebare();
     return 'Sunt vocea ' + locul() + '.\n\n' +
       'Un râu nu poate spune ce i se întâmplă. Nici o pădure.\n\n' +
       (aSemnat() ? 'Am semnat' : 'Susțin') + ' inițiativa cetățenească europeană „Drepturi pentru Natură”, care cere o lege a Uniunii Europene prin care natura să aibă drepturi și oameni care s-o apere.\n\n' +
@@ -880,13 +893,13 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     var arePoza = !!st.poza[st.mod];
     sec.querySelectorAll('[data-mod]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mod') === st.mod)); });
     sec.querySelectorAll('[data-format]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-format') === st.format)); });
-    etPoza.textContent = st.mod === 'profil' ? '1. Alege o poză cu tine' : '1. Alege o poză cu locul tău';
+    etPoza.textContent = st.mod === 'profil' ? T('1. Alege o poză cu tine', '1. Choose a photo of yourself') : T('1. Alege o poză cu locul tău', '1. Choose a photo of your place');
     pasFormat.hidden = st.mod === 'profil';
     // v115: butonul nu mai dispare după „Fără poză”: devine „Pune la loc…”
     var ultima = st.ultima[st.mod];
     fara.hidden = !(st.mod === 'postare' && (arePoza || ultima));
-    fara.textContent = arePoza ? 'Fără poză: fundalul albastru'
-      : (ultima === exemplu ? 'Pune la loc fotografia de exemplu' : 'Pune la loc poza ta');
+    fara.textContent = arePoza ? T('Fără poză: fundalul albastru', 'No photo: blue background')
+      : (ultima === exemplu ? T('Pune la loc fotografia de exemplu', 'Put back the sample photo') : T('Pune la loc poza ta', 'Put back your photo'));
     muta.hidden = zoomEt.hidden = !arePoza;
     zoom.value = st.poz[st.mod].z;
     cv.classList.toggle('is-profil', st.mod === 'profil');
@@ -937,7 +950,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
 
   function numeFisier() {
     var s = locul().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return 'sunt-vocea-' + (s || 'naturii') + (st.mod === 'profil' ? '-profil' : '-' + st.format) + '.jpg';
+    return T('sunt-vocea-', 'i-am-the-voice-of-') + (s || T('naturii', 'nature')) + (st.mod === 'profil' ? '-profil' : '-' + st.format) + '.jpg';
   }
   function descarca() {
     cv.toBlob(function (b) {
@@ -957,10 +970,10 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     }
     descarca();
   });
-  if (poateTrimite) btnImg.textContent = 'Trimite imaginea';
+  if (poateTrimite) btnImg.textContent = T('Trimite imaginea', 'Share the image');
   var cop = document.getElementById('voce-copiaza');
   cop.addEventListener('click', function () {
-    function ok() { var t = cop.textContent; cop.textContent = 'Text copiat'; setTimeout(function () { cop.textContent = t; }, 2000); }
+    function ok() { var t = cop.textContent; cop.textContent = T('Text copiat', 'Text copied'); setTimeout(function () { cop.textContent = t; }, 2000); }
     if (navigator.clipboard) navigator.clipboard.writeText(txt.value).then(ok, function () { txt.select(); });
     else { txt.select(); try { document.execCommand('copy'); ok(); } catch (e) {} }
   });
@@ -1014,7 +1027,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   if (!f) return;
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var n = f.querySelector('.nl-ciorna'); if (n) { n.textContent = 'În machetă: abonarea nu este încă activă. Formularul se activează după ce Fundația Centura Verde creează contul de newsletter.'; }
+    var n = f.querySelector('.nl-ciorna'); if (n) { n.textContent = T('În machetă: abonarea nu este încă activă. Formularul se activează după ce Fundația Centura Verde creează contul de newsletter.', 'In the mock-up: the subscription is not active yet. The form will be activated once Fundația Centura Verde creates the newsletter account.'); }
   });
 })();
 
@@ -1023,13 +1036,13 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   Array.prototype.forEach.call(document.querySelectorAll('#valsan .example, #rosia .example'), function (ex) {
     var b = ex.querySelector('.ex-plus-rand .plus-btn');
     if (!b) return;
-    var nume = (b.getAttribute('aria-label') || '').replace(/^Mai mult: /, '');
+    var nume = (b.getAttribute('aria-label') || '').replace(/^(Mai mult|More): /, '');
     ex.classList.add('ex-plus-activ');
     b.addEventListener('click', function () {
       var d = ex.classList.toggle('ex-deschis');
       b.setAttribute('aria-expanded', d ? 'true' : 'false');
       b.textContent = d ? '\u2212' : '+';
-      b.setAttribute('aria-label', (d ? 'Mai puțin: ' : 'Mai mult: ') + nume);
+      b.setAttribute('aria-label', (d ? T('Mai puțin: ', 'Less: ') : T('Mai mult: ', 'More: ')) + nume);
     });
   });
 })();
@@ -1057,7 +1070,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
         try { history.replaceState(null, '', '#' + d.id); } catch (e) {}
         spune('Linkul e în bara de adrese');
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { spune('Linkul a fost copiat'); }, rezerva);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { spune(T('Linkul a fost copiat', 'Link copied')); }, rezerva);
       else rezerva();
     });
   });
@@ -1146,7 +1159,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
     card.classList.toggle('comisia-deschis', d);
     b.setAttribute('aria-expanded', d ? 'true' : 'false');
     b.textContent = d ? '−' : '+';
-    b.setAttribute('aria-label', (d ? 'Mai puțin' : 'Mai mult') + ': proiectul rezoluției');
+    b.setAttribute('aria-label', (d ? T('Mai puțin', 'Less') : T('Mai mult', 'More')) + T(': proiectul rezoluției', ': the draft resolution'));
   });
 })();
 
@@ -1170,7 +1183,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
       if (s >= pr) atinse++;
       x.querySelector('.tara-fill').style.setProperty('--p', Math.min(100, p).toFixed(2) + '%');
       x.querySelector('.tara-pct').textContent = pScurt(p);
-      x.querySelector('.sr-only').textContent = ', ' + nr(s) + ' ' + de(s) + 'semnături din pragul de ' + nr(pr);
+      x.querySelector('.sr-only').textContent = ', ' + nr(s) + ' ' + (RFN_EN ? '' : de(s)) + T('semnături din pragul de ', 'signatures out of a threshold of ') + nr(pr);
       x.classList.toggle('tara-ascunsa', i >= VIZIBILE && !x.classList.contains('tara-ro'));
     });
     if (sumEl) sumEl.textContent = atinse;
@@ -1179,14 +1192,14 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   box.classList.add('tari-scurt');
   var p = document.createElement('p'); p.className = 'tari-more';
   var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-outline btn-small'; b.setAttribute('aria-expanded', 'false');
-  var text = 'Vezi toate cele ' + n + ' de țări';
+  var text = T('Vezi toate cele ' + n + ' de țări', 'See all ' + n + ' countries');
   b.textContent = text;
   p.appendChild(b); box.appendChild(p);
   b.addEventListener('click', function () {
     var d = !box.classList.contains('tari-toate');
     box.classList.toggle('tari-toate', d);
     b.setAttribute('aria-expanded', d ? 'true' : 'false');
-    b.textContent = d ? 'Arată mai puține' : text;
+    b.textContent = d ? T('Arată mai puține', 'Show fewer') : text;
   });
   aseaza();
   document.addEventListener('contor-date', function (e) {
@@ -1215,7 +1228,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
       b.setAttribute('aria-expanded', d ? 'true' : 'false');
       b.textContent = d ? '\u2212' : (et ? '+ ' + et : '+');
       b.classList.toggle('plus-btn-eticheta', !!et && !d);
-      b.setAttribute('aria-label', (d ? 'Mai puțin: ' : 'Mai mult: ') + nume);
+      b.setAttribute('aria-label', (d ? T('Mai puțin: ', 'Less: ') : T('Mai mult: ', 'More: ')) + nume);
     }
     bl._plusTel = seteaza;
     seteaza(false);
@@ -1256,7 +1269,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   var grupuri = Array.prototype.slice.call(faq.querySelectorAll(':scope > details.faq-group'));
   if (grupuri.length < 2) return;
   var mq = window.matchMedia('(max-width: 760px)');
-  var bara = document.createElement('div'); bara.className = 'faq-teme'; bara.setAttribute('role', 'tablist'); bara.setAttribute('aria-label', 'Temele întrebărilor');
+  var bara = document.createElement('div'); bara.className = 'faq-teme'; bara.setAttribute('role', 'tablist'); bara.setAttribute('aria-label', T('Temele întrebărilor', 'Question topics'));
   var butoane = grupuri.map(function (g) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'faq-tema'; b.setAttribute('role', 'tab');
     var t = g.querySelector('.faq-group-title'), c = g.querySelector('.faq-count');
@@ -1423,7 +1436,7 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
   var text = (sh && sh.getAttribute('data-share-text')) || '';
   var tel = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
   var et = b.textContent;
-  function copiat() { b.textContent = 'Linkul a fost copiat'; setTimeout(function () { b.textContent = et; }, 2500); }
+  function copiat() { b.textContent = T('Linkul a fost copiat', 'Link copied'); setTimeout(function () { b.textContent = et; }, 2500); }
   function copiazaVechi() {
     var t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
     document.body.appendChild(t); t.select();
@@ -1439,7 +1452,9 @@ function deNr(n) { return n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : 
 
 
 // v192: căutarea în baza de texte (aceeași în pagină și în serviciul intermediar): BM25, fără diacritice, rădăcini de 6 litere.
-var RFN_STOP = ' si sau dar de la in din pe cu pentru ca care ce este sunt un o una unei unui al ale a ai lui le lor se sa nu mai fi fost va vor ar cum cand unde cine acest aceasta aceste acesti prin dupa despre fara catre intre doar tot toate toti eu tu el ea noi voi ei ele ma mi imi iti ne va lea poate pot daca sau ori asa atunci decat foarte '.split(' ');
+var RFN_STOP = ' si sau dar de la in din pe cu pentru ca care ce este sunt un o una unei unui al ale a ai lui le lor se sa nu mai fi fost va vor ar cum cand unde cine acest aceasta aceste acesti prin dupa despre fara catre intre doar tot toate toti eu tu el ea noi voi ei ele ma mi imi iti ne va lea poate pot daca sau ori asa atunci decat foarte '.split(' ')
+  // v220: și cuvintele de umplutură din engleză (pagina /en/)
+  .concat(' the and for are was were with that this these those what how can could will would does did which who whom from have has had not but they their them there about into than then also any all its our your you yes she him her his would should may might must being been some such very just only when where why one '.split(' '));
 function rfnNorm(s) {
   return (s || '').toLowerCase().replace(/[şș]/g, 's').replace(/[ţț]/g, 't').normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
@@ -1460,10 +1475,18 @@ function rfnIndex(baza) {
 }
 // v192: cuvinte pe care oamenii le folosesc, dar textele spun altfel (doar în întrebare).
 var RFN_SIN = { gardia: 'reprez', gardie: 'reprez', tutore: 'reprez', tutori: 'reprez', custod: 'reprez', avocat: 'reprez' };
+var RFN_SIN_EN = { guardi: 'repres', stewar: 'repres', custod: 'repres', advoca: 'repres', truste: 'repres' };   // v220
 // Întrebări despre „câte semnături” caută și pragul.
 // v195: „pentru noi toți”, „cu toții” trimit la ce câștigă fiecare (secțiunea „Câștigăm cu toții” și legătura cu oamenii).
-function rfnExtinde(q) {
+function rfnExtinde(q, lang) {
   var n = rfnNorm(q);
+  if (lang === 'en') {   // v220: aceleași extinderi, pentru întrebările în engleză
+    if (/for all of us|all of us|everyone|everybody/.test(n)) q += ' gain communities businesses europe people water food healthy';
+    if (/behind (it|this|the)|who are you|who (is|are) (organi|running|funding|paying|financing)|who (organises|organizes|runs|funds|finances|pays for|started|proposed|leads)|which organi/.test(n)) q += ' organises funding organisers network partners Pachamama Centura Verde Rechte Natur foundations';
+    if (/(how long|how much time|how quick)/.test(n) && /sign|form|fill/.test(n) && !/campaign|collect/.test(n)) q += ' takes minute steps form official website sign';
+    if (/how many (signature|people|votes|statements)|number of signatures/.test(n)) q += ' threshold';
+    return q;
+  }
   if (/noi toti|cu totii|toata lumea|tuturor/.test(n)) q += ' castigam comunitatile firmele europa oamenii apa hrana sanatoase';
   // v198: întrebările despre oamenii din spatele inițiativei (cine e în spate, cine sunteți, cine o face, cine plătește).
   if (/in spate|in spatele|cine sunteti|cine sunt organizator|cine (a )?(face|facut|organizeaza|initiat|propus|condu)|cine (o )?(sustine|finanteaza|plateste campania)|ce organizatii|cine sta/.test(n)) q += ' organizeaza finanteaza organizatori retea parteneri Pachamama Centura Verde Rechte Natur fundatii';
@@ -1473,8 +1496,9 @@ function rfnExtinde(q) {
 }
 function rfnExtinde0(q) { return /c[aâ]t[ea]?\b[^?]*semn[aă]tur|num[aă]r[^?]*semn[aă]tur/i.test(rfnNorm(q)) || /c[aâ]te semn/i.test(q) ? q + ' prag pragul' : q; }
 function rfnCauta(ix, q, n) {
-  q = rfnExtinde(q);
-  var qt = rfnTok(q).map(function (t) { return RFN_SIN[t] || t; }), sc = [], k1 = 1.4, b = 0.75;
+  var lang = ix.baza.lang || 'ro', SIN = lang === 'en' ? RFN_SIN_EN : RFN_SIN;   // v220
+  q = rfnExtinde(q, lang);
+  var qt = rfnTok(q).map(function (t) { return SIN[t] || t; }), sc = [], k1 = 1.4, b = 0.75;
   if (!qt.length) return [];
   for (var i = 0; i < ix.N; i++) {
     var d = ix.docs[i], s = 0;
@@ -1498,17 +1522,17 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
   var ai = (box.getAttribute('data-ai') || '').trim(), nota = box.querySelector('.intreaba-nota');
   if (ai) nota.textContent = nota.getAttribute('data-nota-ai');
   var ix = null, inc = null;
-  function incarca() { if (!inc) inc = fetch('assets/data/intrebari-baza.json').then(function (r) { return r.json(); }).then(function (b) { ix = rfnIndex(b); return ix; }); return inc; }
+  function incarca() { if (!inc) inc = fetch(T('assets/data/intrebari-baza.json', '../assets/data/intrebari-baza-en.json')).then(function (r) { return r.json(); }).then(function (b) { ix = rfnIndex(b); return ix; }); return inc; }
   inp.addEventListener('focus', incarca, { once: true });
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function docDe(id) { var d = ix.baza.docs; for (var i = 0; i < d.length; i++) if (d[i].id === id) return d[i]; return null; }
   function link(ch) {
     var d = docDe(ch.d) || {}, a = el('a', 'intreaba-sursa');
-    if (ch.d === 'faq') { a.href = '#intrebari'; a.textContent = 'Întrebări frecvente: ' + ch.q;
+    if (ch.d === 'faq') { a.href = '#intrebari'; a.textContent = T('Întrebări frecvente: ', 'Frequently asked questions: ') + ch.q;
       a.addEventListener('click', function (e) { e.preventDefault(); deschideIntrebarea(ch.q); }); return a; }
-    if (ch.d === 'site') { a.href = ch.a || '#'; a.textContent = 'Pe această pagină'; return a; }
+    if (ch.d === 'site') { a.href = ch.a || '#'; a.textContent = T('Pe această pagină', 'On this page'); return a; }
     if (d.url) { a.href = d.url + (ch.p ? '#page=' + ch.p : ''); a.target = '_blank'; a.rel = 'noopener'; }
-    a.textContent = (d.titlu || ch.titlu || 'Document') + (ch.p ? ', pagina ' + ch.p : '');
+    a.textContent = (d.titlu || ch.titlu || 'Document') + (ch.p ? T(', pagina ', ', page ') + ch.p : '');
     if (!d.url) { var s = el('span', 'intreaba-sursa', a.textContent); return s; }
     return a;
   }
@@ -1534,7 +1558,7 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
   function arataPasaje(q, hits, mesaj) {
     rez.innerHTML = ''; rez.hidden = false;
     if (mesaj) rez.appendChild(el('p', 'intreaba-mesaj', mesaj));
-    if (!hits.length) { rez.appendChild(el('p', 'intreaba-mesaj', 'Nu am găsit nimic potrivit. Încearcă alte cuvinte sau uită-te în întrebările de mai jos.')); return; }
+    if (!hits.length) { rez.appendChild(el('p', 'intreaba-mesaj', T('Nu am găsit nimic potrivit. Încearcă alte cuvinte sau uită-te în întrebările de mai jos.', 'We found nothing that matches. Try other words or look at the questions below.'))); return; }
     var ul = el('ul', 'intreaba-lista');
     hits.forEach(function (ch) { var li = el('li'); li.appendChild(el('p', 'intreaba-extras', ch.d === 'faq' ? taie(ch.t.slice(ch.q.length).trim(), 0, 230) : extras(ch.t, q))); li.appendChild(link(ch)); ul.appendChild(li); });
     rez.appendChild(ul);
@@ -1542,17 +1566,17 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
   function arataRaspuns(r) {
     rez.innerHTML = ''; rez.hidden = false;
     var p = el('div', 'intreaba-raspuns'); String(r.raspuns || '').split(/\n{2,}/).forEach(function (par) { p.appendChild(el('p', null, par)); }); rez.appendChild(p);
-    if (r.surse && r.surse.length) { rez.appendChild(el('p', 'intreaba-et-surse', 'Surse')); var ul = el('ul', 'intreaba-lista'); r.surse.forEach(function (ch) { var li = el('li'); li.appendChild(link(ch)); ul.appendChild(li); }); rez.appendChild(ul); }
+    if (r.surse && r.surse.length) { rez.appendChild(el('p', 'intreaba-et-surse', T('Surse', 'Sources'))); var ul = el('ul', 'intreaba-lista'); r.surse.forEach(function (ch) { var li = el('li'); li.appendChild(link(ch)); ul.appendChild(li); }); rez.appendChild(ul); }
   }
   // v194: mesaje separate pentru limita pe oră și pentru limita zilnică (se reface la 00:00 UTC, afișat în ora locală).
   function mesajLimita(e) {
-    if (e.eroare === 'limita_ora') return 'Ai pus multe întrebări în ultima oră (cel mult ' + (e.limita || 20) + '). Mai încearcă peste puțin; până atunci, iată pasajele care se potrivesc:';
+    if (e.eroare === 'limita_ora') return T('Ai pus multe întrebări în ultima oră (cel mult ' + (e.limita || 20) + '). Mai încearcă peste puțin; până atunci, iată pasajele care se potrivesc:', 'You have asked a lot of questions in the last hour (' + (e.limita || 20) + ' at most). Try again a little later; in the meantime, here are the passages that match:');
     if (e.eroare === 'limita_zi') {
       var n = new Date(), r = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1));
       var ora = ('0' + r.getHours()).slice(-2) + ':' + ('0' + r.getMinutes()).slice(-2);
-      return 'Asistentul a atins limita de întrebări pentru azi și revine la ora ' + ora + '. Până atunci, iată pasajele care se potrivesc:';
+      return T('Asistentul a atins limita de întrebări pentru azi și revine la ora ' + ora + '. Până atunci, iată pasajele care se potrivesc:', 'The assistant has reached its limit of questions for today and will be back at ' + ora + '. In the meantime, here are the passages that match:');
     }
-    return 'Asistentul nu poate răspunde acum. Iată pasajele care se potrivesc:';
+    return T('Asistentul nu poate răspunde acum. Iată pasajele care se potrivesc:', 'The assistant cannot answer right now. Here are the passages that match:');
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var q = inp.value.trim(); if (q.length < 3) { inp.focus(); return; }
@@ -1560,19 +1584,26 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
     rez.hidden = false; rez.innerHTML = '';
     var asteapta = el('div', 'intreaba-asteapta'); asteapta.setAttribute('role', 'status');
     asteapta.appendChild(el('span', 'intreaba-puncte')); asteapta.lastChild.innerHTML = '<i></i><i></i><i></i>';
-    asteapta.appendChild(el('span', 'intreaba-mesaj', ai ? 'Caut în textele inițiativei și formulez răspunsul…' : 'Caut…'));
+    asteapta.appendChild(el('span', 'intreaba-mesaj', ai ? T('Caut în textele inițiativei și formulez răspunsul…', 'Searching the initiative’s texts and writing the answer…') : T('Caut…', 'Searching…')));
     asteapta.appendChild(el('span', 'intreaba-bara'));
     rez.appendChild(asteapta);
     var btn = form.querySelector('button[type=submit]'), txt = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Caut…'; form.setAttribute('aria-busy', 'true');
+    btn.disabled = true; btn.textContent = T('Caut…', 'Searching…'); form.setAttribute('aria-busy', 'true');
     var gata = function () { btn.disabled = false; btn.textContent = txt; form.removeAttribute('aria-busy'); };
     incarca().then(function () {
       var hits = rfnCauta(ix, q, 4);
       if (!ai) { gata(); arataPasaje(q, hits); return; }
-      fetch(ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q }) })
+      fetch(ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(RFN_EN ? { q: q, lang: 'en' } : { q: q }) })
         .then(function (r) { if (!r.ok) return r.json().then(function (j) { throw j; }, function () { throw {}; }); return r.json(); })
         .then(function (r) { gata(); arataRaspuns(r); })
         .catch(function (e) { gata(); arataPasaje(q, hits, mesajLimita(e || {})); });
     });
+  });
+})();
+
+// v220: comutatorul de limbă păstrează locul din pagină (secțiunile și întrebările au aceleași id-uri în română și în engleză)
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-lang-switch]'), function (a) {
+    a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
   });
 })();

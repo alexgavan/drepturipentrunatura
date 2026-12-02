@@ -2180,8 +2180,8 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
   .band-castig .gains::-webkit-scrollbar { display: none; }
   .band-castig .gains > li { scroll-snap-align: start; padding: 1rem 1.05rem 1.1rem; border: 1px solid color-mix(in srgb, var(--yellow) 45%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--paper) 7%, transparent); line-height: 1.45; }
   .band-castig .gains .gain-title b { display: block; margin-bottom: .35rem; }
-  .band-castig .gains .gain-scurt, .band-castig .gains .plus-btn { display: none !important; }
-  .band-castig .gains .plus-body, .band-castig .gains .plus-body[hidden] { display: block !important; margin-top: 0; }
+  /* v233 (Alex): pe cartonașe, titlul și fraza scurtă; textul complet se deschide cu „+” */
+  .band-castig .gains .plus-btn { margin: .55rem 0 0; display: flex; }
   .band-castig .swipe-nav { margin-top: .5rem; }
   .anim .band-castig .gains .reveal { opacity: 1; transform: none; transition: none; }
 }

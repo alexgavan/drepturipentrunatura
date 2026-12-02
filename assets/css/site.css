@@ -574,7 +574,8 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
 .section-dark .plus-tools .btn-outline:hover, .band-panel .plus-tools .btn-outline:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
 .gains li[data-plus] { display: block; }
 .gain-title { cursor: pointer; }
-.gains .plus-btn { width: 1.6rem; height: 1.6rem; font-size: 1.05rem; margin: 0 0 0 .5rem; vertical-align: middle; border-color: var(--yellow); color: var(--paper); }
+.gains .plus-btn { margin: 0 0 0 .5rem; vertical-align: middle; color: var(--paper); }
+.gains .plus-btn:hover, .gains .plus-btn[aria-expanded="true"] { color: var(--ink); }
 .gains .plus-body:not([hidden]) { display: block; margin-top: .25rem; }
 .band-castig .band-panel { background: color-mix(in srgb, var(--indigo) 86%, transparent); }
 .doc .plus-btn { width: 1.7rem; height: 1.7rem; font-size: 1.05rem; margin: 0; flex: none; }
@@ -2159,15 +2160,15 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
   #drumul .aside-card:not(.comisia-deschis) { grid-template-columns: minmax(0, 1fr); }
   #drumul .aside-card:not(.comisia-deschis) > .aside-rest { grid-column: auto; grid-row: auto; }
 }
-#intrebari .faq-toate-rand .plus-btn { background: var(--yellow); color: var(--indigo); border-color: var(--yellow); }
-#intrebari .faq-toate-rand .plus-btn:hover { background: var(--paper); border-color: var(--paper); }
+#intrebari .faq-toate-rand .plus-btn { color: var(--paper); }
+#intrebari .faq-toate-rand .plus-btn:hover, #intrebari .faq-toate-rand .plus-btn[aria-expanded="true"] { color: var(--ink); }
 #intrebari .faq-una + .faq-toate-rand { margin-top: -.25rem; }
 
 /* v230 (Alex): primul ecran: propunerea și fraza despre textul final la vedere; cele două drumuri, sub „+” */
 .hero-text .plus-tel-rand { margin: -.35rem 0 0; }
 .hero-text .plus-tel-body { margin-top: .6rem; }
-.hero .hero-text .plus-btn { color: var(--yellow); border-color: var(--yellow); background: transparent; }
-.hero .hero-text .plus-btn:hover { background: var(--yellow); color: var(--indigo); }
+.hero .hero-text .plus-btn { color: var(--paper); }
+.hero .hero-text .plus-btn:hover, .hero .hero-text .plus-btn[aria-expanded="true"] { color: var(--ink); }
 
 /* v232 (Alex): „Câștigăm cu toții”, pe telefon, cartonașe care se trag cu degetul la stânga și la dreapta; fiecare arată tot textul */
 @media (max-width: 760px) {
@@ -2185,3 +2186,5 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
   .band-castig .swipe-nav { margin-top: .5rem; }
   .anim .band-castig .gains .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* v234 (Alex): toate butoanele „+” noi au același aspect ca în restul site-ului (cerc cu contur portocaliu) */

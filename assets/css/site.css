@@ -2096,3 +2096,28 @@ html { text-size-adjust: 100%; }
 .docs-sprijin-toggle { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .docs-sprijin-toggle > summary { font-weight: 700; color: var(--indigo); }
 .docs-sprijin-toggle .toggle-body { display: block; padding: .9rem 0 1.25rem; min-width: 0; }
+
+/* v220: comutatorul de limbă (RO | EN), în antet, lângă „Semnează”; pe telefon stă în dreapta, înaintea butonului */
+.lang-switch { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
+  padding: 0 .55rem; font: 700 .8rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--paper);
+  text-decoration: none; border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent); border-radius: var(--radius-sm);
+  transition: color .2s, border-color .2s, min-height .3s; }
+.lang-switch:hover, .lang-switch:focus-visible { color: var(--yellow); border-color: var(--yellow); }
+.is-scrolled .lang-switch { min-height: 2.25rem; }
+@media (max-width: 1040px) {
+  .lang-switch { margin-left: auto; min-height: 2.5rem; min-width: 2.5rem; }
+  .lang-switch ~ .header-cta, .is-scrolled .lang-switch ~ .header-cta { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  body.has-sign-bar .lang-switch ~ .menu-toggle { margin-left: 0; }
+}
+@media (max-width: 380px) {
+  .lang-switch { min-width: 2.1rem; padding: 0 .3rem; font-size: .72rem; letter-spacing: .04em; }
+  .header-inner { column-gap: .5rem; }
+}
+
+/* v221: citatul nou al Alexandrei Postelnicu e de aproape trei ori mai lung decât cel vechi: litere puțin mai mici și un rând
+   mai lat, ca să nu se întindă pe nouă rânduri înguste */
+.quote-alexandra blockquote { max-width: 46rem; }
+.quote-alexandra .quote-text { font-size: clamp(1.2rem, 2.2vw, 1.65rem); line-height: 1.3; text-wrap: pretty; }
+

@@ -2091,3 +2091,8 @@ html { text-size-adjust: 100%; }
 
 /* v214 (Alex: „să i se vadă și o bandă mică de cer”): fotografia de la „Legi bune, dar natura n-are cine s-o apere”, decupată mai sus */
 .problema-banda, .problema-sus { background-position: center 15%; }
+
+/* v218: „Documente de sprijin”, închis la început */
+.docs-sprijin-toggle { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.docs-sprijin-toggle > summary { font-weight: 700; color: var(--indigo); }
+.docs-sprijin-toggle .toggle-body { display: block; padding: .9rem 0 1.25rem; min-width: 0; }

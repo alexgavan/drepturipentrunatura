@@ -2134,3 +2134,31 @@ html { text-size-adjust: 100%; }
 @media (max-width: 760px) {
   .people .org-dublu .org-registru + .org-persoana { grid-column: 2; margin-top: .15rem; }
 }
+
+/* v229 (Alex): întrebările sub un singur „+”; o singură întrebare vizibilă la început */
+.faq-una { max-width: 72rem; margin: 0; border-bottom: 0; }
+.faq-una .faq-una-det { background: var(--paper); border: 2px solid var(--indigo); border-radius: var(--radius-md); padding: 0 1.2rem; }
+.faq-toate-rand { margin: 0; }
+.faq-strans-js .faq-toate:not(.deschis) { display: none; }
+.faq-toate.deschis { display: block; }
+html:not(.faq-strans-js) .faq-toate-rand { display: none; }
+
+/* v229 (Alex): „Cine poate semna”, „Datele tale” și „Tu a cui voce ești?” se închid cu „+” și pe calculator */
+[data-plus-mereu] .plus-tel-rand { display: block; }
+[data-plus-mereu]:not(.plus-tel-deschis) .plus-tel-body { display: none !important; }
+.sign-fact[data-plus-mereu] > h3[data-plus-tel-dupa] { cursor: pointer; }
+.sign-fact[data-plus-mereu] .plus-tel-rand { margin-top: -.2rem; }
+.sign-fact[data-plus-mereu] .plus-tel-rand .plus-btn { margin-top: 0; }
+
+/* v229 (Alex): „Comisia nu este obligată…”: titlul și prima frază; restul și calendarul, sub „+” (pe toate ecranele) */
+.comisia-plus-rand { display: block; }
+#drumul .aside-card:not(.comisia-deschis) .aside-key,
+#drumul .aside-card:not(.comisia-deschis) .comisia-mai-mult,
+#drumul .aside-card:not(.comisia-deschis) .aside-rest > .toggles { display: none; }
+@media (min-width: 1100px) {
+  #drumul .aside-card:not(.comisia-deschis) { grid-template-columns: minmax(0, 1fr); }
+  #drumul .aside-card:not(.comisia-deschis) > .aside-rest { grid-column: auto; grid-row: auto; }
+}
+#intrebari .faq-toate-rand .plus-btn { background: var(--yellow); color: var(--indigo); border-color: var(--yellow); }
+#intrebari .faq-toate-rand .plus-btn:hover { background: var(--paper); border-color: var(--paper); }
+#intrebari .faq-una + .faq-toate-rand { margin-top: -.25rem; }

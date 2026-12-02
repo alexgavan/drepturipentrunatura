@@ -1,3 +1,27 @@
+// v229 (Alex, 3.12.2026): toate întrebările stau sub un singur „+”; la început se vede o singură întrebare.
+// Linkurile spre o întrebare sau o temă (#intrebare-…, #intrebari-…) deschid blocul înainte de restul scripturilor.
+(function () {
+  var w = document.getElementById('faq-toate'), b = document.getElementById('faq-toate-btn');
+  if (!w || !b) return;
+  var n = w.querySelectorAll('details.toggle').length, et = b.getAttribute('data-eticheta') || '';
+  document.documentElement.classList.add('faq-strans-js');
+  function seteaza(d) {
+    w.classList.toggle('deschis', d);
+    b.setAttribute('aria-expanded', d ? 'true' : 'false');
+    b.textContent = d ? '\u2212 ' + et : '+ ' + et + ' (' + n + ')';
+  }
+  w._deschide = function () { seteaza(true); };
+  seteaza(false);
+  b.addEventListener('click', function () { seteaza(!w.classList.contains('deschis')); });
+  function dinAdresa() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    var t = id && document.getElementById(id);
+    if (t && w.contains(t)) seteaza(true);
+  }
+  dinAdresa();
+  window.addEventListener('hashchange', dinAdresa);
+})();
+
 // v220: pagina în engleză (src/en/body.html) folosește același script; T('ro', 'en') alege textul după limba paginii.
 var RFN_EN = document.documentElement.lang === 'en';
 function T(ro, en) { return RFN_EN ? en : ro; }
@@ -1159,7 +1183,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     card.classList.toggle('comisia-deschis', d);
     b.setAttribute('aria-expanded', d ? 'true' : 'false');
     b.textContent = d ? '−' : '+';
-    b.setAttribute('aria-label', (d ? T('Mai puțin', 'Less') : T('Mai mult', 'More')) + T(': proiectul rezoluției', ': the draft resolution'));
+    b.setAttribute('aria-label', (d ? T('Mai puțin', 'Less') : T('Mai mult', 'More')) + T(': cum lucrăm', ': how we work'));
   });
 })();
 
@@ -1233,7 +1257,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     bl._plusTel = seteaza;
     seteaza(false);
     b.addEventListener('click', function () { seteaza(!bl.classList.contains('plus-tel-deschis')); });
-    if (dupa.tagName === 'H3') dupa.addEventListener('click', function () { if (window.matchMedia('(max-width: 760px)').matches) seteaza(!bl.classList.contains('plus-tel-deschis')); });
+    if (dupa.tagName === 'H3') dupa.addEventListener('click', function () { if (bl.hasAttribute('data-plus-mereu') || window.matchMedia('(max-width: 760px)').matches) seteaza(!bl.classList.contains('plus-tel-deschis')); });
   });
   // linkurile spre „Tu a cui voce ești?” deschid unealta
   var voce = document.querySelector('#voce [data-plus-tel]');
@@ -1539,6 +1563,7 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
   function deschideIntrebarea(q) {
     var sum = Array.prototype.slice.call(document.querySelectorAll('#intrebari details summary')).filter(function (s) { return s.textContent.trim() === q; })[0];
     if (!sum) { location.hash = '#intrebari'; return; }
+    var fw = document.getElementById('faq-toate'); if (fw && fw._deschide && fw.contains(sum)) fw._deschide();
     var grup = sum.closest('.faq-group'); if (grup && !grup.open) grup.open = true;
     var det = sum.closest('details'); if (det) det.open = true;
     sum.scrollIntoView({ behavior: 'smooth', block: 'center' }); sum.focus && sum.focus();

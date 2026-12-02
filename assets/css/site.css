@@ -2162,3 +2162,9 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
 #intrebari .faq-toate-rand .plus-btn { background: var(--yellow); color: var(--indigo); border-color: var(--yellow); }
 #intrebari .faq-toate-rand .plus-btn:hover { background: var(--paper); border-color: var(--paper); }
 #intrebari .faq-una + .faq-toate-rand { margin-top: -.25rem; }
+
+/* v230 (Alex): primul ecran: propunerea și fraza despre textul final la vedere; cele două drumuri, sub „+” */
+.hero-text .plus-tel-rand { margin: -.35rem 0 0; }
+.hero-text .plus-tel-body { margin-top: .6rem; }
+.hero .hero-text .plus-btn { color: var(--yellow); border-color: var(--yellow); background: transparent; }
+.hero .hero-text .plus-btn:hover { background: var(--yellow); color: var(--indigo); }

@@ -2168,3 +2168,20 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
 .hero-text .plus-tel-body { margin-top: .6rem; }
 .hero .hero-text .plus-btn { color: var(--yellow); border-color: var(--yellow); background: transparent; }
 .hero .hero-text .plus-btn:hover { background: var(--yellow); color: var(--indigo); }
+
+/* v232 (Alex): „Câștigăm cu toții”, pe telefon, cartonașe care se trag cu degetul la stânga și la dreapta; fiecare arată tot textul */
+@media (max-width: 760px) {
+  .band-castig .gains {
+    list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 19rem); gap: .75rem; align-items: stretch;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin: .2rem calc(-1 * clamp(1.25rem, 2.6vw, 2.25rem)) 0; padding: 0 clamp(1.25rem, 2.6vw, 2.25rem) .4rem;
+    scroll-padding-inline: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+  .band-castig .gains::-webkit-scrollbar { display: none; }
+  .band-castig .gains > li { scroll-snap-align: start; padding: 1rem 1.05rem 1.1rem; border: 1px solid color-mix(in srgb, var(--yellow) 45%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--paper) 7%, transparent); line-height: 1.45; }
+  .band-castig .gains .gain-title b { display: block; margin-bottom: .35rem; }
+  .band-castig .gains .gain-scurt, .band-castig .gains .plus-btn { display: none !important; }
+  .band-castig .gains .plus-body, .band-castig .gains .plus-body[hidden] { display: block !important; margin-top: 0; }
+  .band-castig .swipe-nav { margin-top: .5rem; }
+  .anim .band-castig .gains .reveal { opacity: 1; transform: none; transition: none; }
+}

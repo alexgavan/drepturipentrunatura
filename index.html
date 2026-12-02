@@ -34,13 +34,13 @@
 <link rel="preload" href="assets/img/ilustratie-rfn.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="assets/fonts/RFNDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/RFNMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v228">
+<link rel="stylesheet" href="assets/css/site.css?v229">
 </head>
 <body>
 <a class="skip" href="#continut">Sari la conținut</a>
 
 <header class="site-header" id="antet">
-  <div class="draft-strip"><div class="wrap">Machetă de lucru · v228 · 3 decembrie 2026 · textele pachetului v89 · nepublicată</div></div>
+  <div class="draft-strip"><div class="wrap">Machetă de lucru · v229 · 3 decembrie 2026 · textele pachetului v89 · nepublicată</div></div>
   <div class="wrap header-inner">
     <a class="brand" href="#sus" aria-label="Rights for Nature, începutul paginii">
       <img src="assets/img/sigla-rfn.png" alt="Rights for Nature" width="438" height="300">
@@ -684,7 +684,7 @@
           <p>Trebuie însă să răspundă oficial inițiativei noastre și <span class="nb">să-și</span> explice decizia.</p>
           <p class="aside-key">De aceea lucrăm pe toate planurile deodată, ca șansele să fie cât mai mari: strângem semnăturile, îi propunem Comisiei textul legii și cerem Parlamentului European o rezoluție prin care să ceară și el legea.</p>
           <div class="aside-rest">
-          <p class="comisia-plus-rand"><button type="button" class="plus-btn" aria-expanded="false" aria-controls="comisia-mai-mult" aria-label="Mai mult: proiectul rezoluției">+</button></p>
+          <p class="comisia-plus-rand"><button type="button" class="plus-btn" aria-expanded="false" aria-controls="comisia-mai-mult" aria-label="Mai mult: cum lucrăm">+</button></p>
           <p class="comisia-mai-mult" id="comisia-mai-mult">Am redactat deja și proiectul acestei rezoluții, pe care îl propunem eurodeputaților. Semnăturile dau forță tuturor acestor pași.</p>
           <div class="toggles">
             <details class="toggle">
@@ -871,6 +871,16 @@
         </form>
         <div class="intreaba-rez" aria-live="polite" hidden></div>
       </div>
+      <div class="faq-una toggles">
+        <details class="toggle faq-una-det">
+              <summary><span>E o petiție? De ce îmi cere <span class="nb">CNP-ul</span>?</span></summary>
+              <div class="toggle-body">
+                <p><strong>Nu e o petiție obișnuită.</strong> E un instrument oficial al Uniunii Europene: ca să se numere, fiecare semnătură e verificată de țara ta. De aceea, formularul cere un număr de identificare: codul numeric personal sau numărul cărții de identitate ori al pașaportului. Datele le scrii numai în formularul Comisiei Europene; organizatorii nu le văd.</p>
+              </div>
+            </details>
+      </div>
+      <p class="faq-toate-rand"><button type="button" class="plus-btn plus-btn-eticheta" id="faq-toate-btn" aria-expanded="false" aria-controls="faq-toate" data-eticheta="Toate întrebările">+ Toate întrebările</button></p>
+      <div class="faq-toate" id="faq-toate">
       <div class="faq-layout">
       <figure class="section-art faq-side" aria-hidden="true"><img src="assets/img/vizual-intrebari-munti.webp" srcset="assets/img/vizual-intrebari-munti-700.webp 700w, assets/img/vizual-intrebari-munti.webp 1400w" sizes="(max-width: 760px) 100vw, 460px" alt="" width="1400" height="933" loading="lazy"></figure>
       <div class="faq">
@@ -1111,6 +1121,7 @@
         </details>
       </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -1155,11 +1166,11 @@
             <h3 data-plus-tel-dupa>Completează cu atenție</h3>
             <p class="plus-tel-body">Scrie datele exact cum apar în actul de identitate. Fiecare țară verifică semnăturile, iar cele cu date greșite sau incomplete nu se numără.</p>
           </div>
-          <div class="sign-fact" data-plus-tel>
+          <div class="sign-fact" data-plus-tel data-plus-mereu>
             <h3 data-plus-tel-dupa>Cine poate semna</h3>
             <p class="plus-tel-body">Cetățenii Uniunii care au vârsta de vot pentru alegerile europene, oriunde locuiesc. Pentru cetățenii români, vârsta minimă este 18 ani. Fiecare persoană semnează o singură dată.</p>
           </div>
-          <div class="sign-fact" data-plus-tel>
+          <div class="sign-fact" data-plus-tel data-plus-mereu>
             <h3 data-plus-tel-dupa>Datele tale</h3>
             <p class="plus-tel-body">Formularul oficial este administrat de Comisia Europeană, care răspunde și de datele din sistemul central. Declarațiile de susținere (semnăturile) se distrug cel târziu la 13 iulie 2028.</p>
           </div>
@@ -1171,7 +1182,7 @@
   <!-- v104: „Fii vocea naturii”, unealta de pe site-ul nostru (înainte, legătură spre voce.pachamamaromania.ro).
        Imaginea se face în browser, cu canvas; poza nu este trimisă nicăieri. -->
   <section class="section section-mist voce" id="voce" aria-labelledby="t-voce" data-sigla="assets/img/sigla-rfn.png" data-libelula="assets/img/libelula.png" data-exemplu="assets/img/foto-padure-raze-1600.webp">
-    <div class="wrap stack" data-plus-tel data-plus-tel-nume="fă-ți imaginea „Sunt vocea…”" data-plus-tel-eticheta="Fă-ți imaginea">
+    <div class="wrap stack" data-plus-tel data-plus-mereu data-plus-tel-nume="fă-ți imaginea „Sunt vocea…”" data-plus-tel-eticheta="Fă-ți imaginea">
       <header class="section-head" data-plus-tel-dupa>
         <p class="eyebrow">Fii vocea naturii</p>
         <h2 id="t-voce">Tu a cui voce ești?</h2>
@@ -1302,6 +1313,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v228"></script>
+<script src="assets/js/site.js?v229"></script>
 </body>
 </html>

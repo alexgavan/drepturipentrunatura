@@ -1,23 +1,23 @@
 {
  "sursa": "https://register.eci.ec.europa.eu/core/api/register/details/2026/000006",
- "total": 89204,
+ "total": 89210,
  "ro": 1842,
  "tari": {
   "AT": 2777,
-  "BE": 8910,
+  "BE": 8911,
   "BG": 411,
   "CY": 62,
   "CZ": 1360,
-  "DE": 16401,
+  "DE": 16402,
   "DK": 2228,
   "EE": 362,
   "ES": 5442,
   "FI": 2148,
-  "FR": 10817,
+  "FR": 10819,
   "GR": 526,
   "HR": 419,
   "HU": 719,
-  "IE": 2968,
+  "IE": 2969,
   "IT": 3503,
   "LT": 464,
   "LU": 748,
@@ -29,8 +29,8 @@
   "RO": 1842,
   "SE": 6303,
   "SI": 320,
-  "SK": 721
+  "SK": 722
  },
- "actualizat_registru": "09/12/2026 02:30",
- "citit_la": "2026-12-09T01:31Z"
+ "actualizat_registru": "09/12/2026 05:40",
+ "citit_la": "2026-12-09T04:41Z"
 }

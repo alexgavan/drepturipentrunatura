@@ -2268,3 +2268,4 @@ body.has-sign-bar .site-footer { padding-bottom: calc(5.5rem + env(safe-area-ins
 html:not(.js) .quote-art-libelula { background-image: url("../img/fundal-zborul-libelulei.webp"); }   /* v241: fără JavaScript, fundalurile se încarcă direct */
 @media (max-width: 760px) { html:not(.js) .problema-banda { background-image: linear-gradient(0deg, rgba(18, 22, 48, .85) 0, rgba(18, 22, 48, .45) 50%, rgba(18, 22, 48, .05) 100%), url("../img/fundal-foto-dji-mobil.webp"); } }
 @media (max-width: 760px) { .steps.steps-4 > .step > .step-text { grid-column: 1; } }   /* v241 (X16): cifra pasului nu se mai suprapune peste titlu după „+” */
+@media (max-width: 760px) { .plus-btn:not(.plus-btn-eticheta) { width: 2.75rem; height: 2.75rem; } }   /* v242 (Y2): 44 px pe telefon, pentru atingere */

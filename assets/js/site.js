@@ -365,10 +365,11 @@ function rfnAnunta(t) {
   function format(n, model) {
     var s = String(Math.round(n));
     if (/\d[   ]\d{3}/.test(model)) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    else if (/\d,\d{3}/.test(model)) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');   // v249: engleza
     return s;
   }
   function numara(el) {
-    var final = el.textContent, m = final.match(/\d[\d   ]*\d|\d/);
+    var final = el.textContent, m = final.match(/\d[\d   ,]*\d|\d/);   // v249: și virgula de mii (engleză)
     if (!m) return;
     var tinta = parseInt(m[0].replace(/\D/g, ''), 10), t0 = null, dur = 1400;
     var pas = function (t) {
@@ -698,7 +699,7 @@ function rfnAnunta(t) {
 (function () {
   var URL = 'https://raw.githubusercontent.com/alexgavan/drepturipentrunatura/main/data/contor.json';
   if (!window.fetch) return;
-  var nr = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+  var nr = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, RFN_EN ? ',' : '\u00a0'); };   // v249 (E4): virgulă la mii, în engleză
   var pct = function (a, b) { return RFN_EN ? (a / b * 100).toFixed(1) + '%' : (a / b * 100).toFixed(1).replace('.', ',') + '\u00a0%'; };   // v220: „7.1%” în engleză
   var num = function (t) { return parseInt(String(t).replace(/\D/g, ''), 10); };
   var gata = function () {

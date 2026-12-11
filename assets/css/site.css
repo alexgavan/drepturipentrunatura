@@ -140,7 +140,7 @@ strong, b { font-weight: 700; }
 .mobile-menu a { display: block; padding: .55rem 0; color: var(--yellow); text-decoration: none; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--line-on-dark); }
 
 /* Ecrane înguste: la începutul paginii secțiunile rămân la vedere, sub siglă; după coborâre trec în butonul „Meniu”. */
-@media (max-width: 1040px) {
+@media (max-width: 65em) {
   .header-inner { flex-wrap: wrap; row-gap: 0; }
   .nav { order: 5; flex: 0 0 100%; margin: 0; justify-items: start; padding-bottom: .7rem; }
   .nav ul { flex-wrap: wrap; justify-content: flex-start; }
@@ -244,8 +244,8 @@ strong, b { font-weight: 700; }
 .toggle { border-top: 1px solid var(--line); }
 .toggle > summary { cursor: pointer; list-style: none; display: flex; gap: .8rem; align-items: baseline; padding: .95rem 0; font-weight: 700; color: var(--indigo); }
 .toggle > summary::-webkit-details-marker { display: none; }
-.toggle > summary::before { content: "+"; flex: none; width: 1ch; color: var(--link); }
-.toggle[open] > summary::before { content: "\2013"; }
+.toggle > summary::before { content: "+" / ""; flex: none; width: 1ch; color: var(--link); }
+.toggle[open] > summary::before { content: "\2013" / ""; }
 .toggle > summary:hover { color: var(--link); }
 .toggle-body { padding: 0 0 1.25rem 1.8ch; display: grid; gap: .8rem; }
 .toggle-body > p { max-width: 66ch; }
@@ -273,8 +273,8 @@ strong, b { font-weight: 700; }
 .lesson-answer b { font-weight: 700; color: var(--ink); }
 .lessons-more > summary { cursor: pointer; list-style: none; display: flex; gap: .8rem; align-items: baseline; padding: .95rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 700; color: var(--indigo); }
 .lessons-more > summary::-webkit-details-marker { display: none; }
-.lessons-more > summary::before { content: "+"; flex: none; width: 1ch; color: var(--link); }
-.lessons-more[open] > summary::before { content: "\2013"; }
+.lessons-more > summary::before { content: "+" / ""; flex: none; width: 1ch; color: var(--link); }
+.lessons-more[open] > summary::before { content: "\2013" / ""; }
 .lessons-more[open] > summary { margin-bottom: var(--gap); }
 .note-card { background: var(--yellow); color: var(--ink); border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: .75rem; }
 .note-card h3 { color: var(--ink); }
@@ -296,7 +296,7 @@ strong, b { font-weight: 700; }
 .step-num { font: 600 2rem/1 var(--font-display); color: var(--indigo); font-variant-numeric: tabular-nums; }
 .step-title { display: grid; gap: .15rem; }
 .step-title .kicker { font: 600 .78rem/1.3 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--link); }
-.step-title h3 { text-transform: none; font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; line-height: 1.35; letter-spacing: 0; }
+.step-title :is(h3, h4) { color: var(--indigo); text-transform: none; font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; line-height: 1.35; letter-spacing: 0; }
 .step-text { max-width: 62ch; }
 @media (max-width: 860px) {
   .step { grid-template-columns: 2.6rem minmax(0, 1fr); }
@@ -608,7 +608,8 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
 @media (max-width: 760px) { .band-art-delta { background-image: url("../img/fundal-delta-dunarii-mobil.webp"); background-size: cover; background-position: 50% 50%; } }
 .quote-art-dune { background: url("../img/fundal-dunele-marii-negre.webp") 50% 55% / cover no-repeat; }
 .quote-art-dealuri { background: url("../img/fundal-dealuri-si-paduri.webp") 50% 40% / cover no-repeat; }
-.quote-art-libelula { background: url("../img/fundal-zborul-libelulei.webp") 50% 60% / cover no-repeat; }
+.quote-art-libelula { background: 50% 60% / cover no-repeat; }
+.quote-art-libelula.vede { background-image: url("../img/fundal-zborul-libelulei.webp"); }   /* v241 (X3): se încarcă abia când banda se apropie */
 .quote-duty .quote-art-dealuri, .closing .quote-art-libelula { background-size: cover; }
 @media (max-width: 760px) {
   .quote-art-dune { background-image: url("../img/fundal-dunele-marii-negre-mobil.webp"); }
@@ -837,7 +838,7 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
 .castig-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); font-weight: 600; }
 /* v71: pașii și documentele sunt cartonașe albe în secțiunea închisă */
 @media (min-width: 1100px) {
-  .section-dark .step h3 { color: var(--indigo); }
+  .section-dark .step :is(h3, h4) { color: var(--indigo); }
   .section-dark .step .plus-btn { color: var(--indigo); }
   .section-dark .step .plus-btn:hover, .section-dark .step .plus-btn[aria-expanded="true"] { color: var(--ink); }
 }
@@ -1101,7 +1102,7 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
 .voce-fisier:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 .voce-fara { border: 0; background: none; padding: 0; color: var(--indigo); font: 400 .85rem/1.4 var(--font-body); text-decoration: underline; cursor: pointer; }
 #voce-loc { width: 100%; padding: .8rem 1rem; border: 2px solid var(--indigo); border-radius: var(--radius-md); background: var(--paper); color: var(--ink); font: 400 1rem/1.4 var(--font-body); }
-#voce-loc::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
+#voce-loc::placeholder { color: #757575; opacity: 1; }   /* v241 (X2): contrast 4,6:1 */
 .voce-vedere { display: grid; gap: .9rem; justify-items: center; }
 #voce-canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(72vh, 620px); border-radius: var(--radius-md); background: var(--indigo); box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent); touch-action: none; cursor: grab; }
 #voce-canvas.is-profil { border-radius: 50%; max-height: min(60vh, 460px); }
@@ -1486,7 +1487,7 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
 @media (max-width: 760px) {
   #drumul .aside-key { font-size: 1.02rem; }
   .comisia-plus-rand { display: block; }
-  #drumul .aside-card:not(.comisia-deschis) .comisia-mai-mult { display: none; }
+  .js #drumul .aside-card:not(.comisia-deschis) .comisia-mai-mult { display: none; }
 }
 
 /* D2: progresul pe țări, sub contor. */
@@ -1556,7 +1557,7 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
   .sign-fact .plus-tel-rand { margin-top: -.2rem; }
   .sign-fact .plus-tel-rand .plus-btn { margin-top: 0; }
   .sign-fact > h3[data-plus-tel-dupa] { cursor: pointer; }
-  [data-plus-tel]:not(.plus-tel-deschis) .plus-tel-body { display: none !important; }
+  .js [data-plus-tel]:not(.plus-tel-deschis) .plus-tel-body { display: none !important; }   /* v241 (X2): fără JavaScript, textul rămâne vizibil */
 }
 /* Calendarul, pe telefon: tabelul pe două coloane, ca înainte, dar încape în ecran, fără glisare (v137). */
 @media (max-width: 760px) {
@@ -1568,18 +1569,18 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
 }
 /* Pe telefon, cu glisare: „Ce arată inventarul în ansamblu”, pașii de la „Cum devine lege”, pașii de la „Semnează inițiativa” și răspunsurile la întrebări. */
 @media (max-width: 760px) {
-  #drumul .timeline, .sign-steps, .faq-group > .toggles, .patterns {
+  #drumul .timeline, .faq-group > .toggles, .patterns {
     display: grid; grid-auto-flow: column; grid-template-columns: none; gap: .9rem; align-items: start;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: .4rem; scrollbar-width: none;
   }
-  #drumul .timeline, .sign-steps, .patterns {
+  #drumul .timeline, .patterns {
     margin-left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
     padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
     scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
   }
-  #drumul .timeline::-webkit-scrollbar, .sign-steps::-webkit-scrollbar, .faq-group > .toggles::-webkit-scrollbar { display: none; }
-  #drumul .timeline, .sign-steps { align-items: stretch; }
+  #drumul .timeline::-webkit-scrollbar, .faq-group > .toggles::-webkit-scrollbar { display: none; }
+  #drumul .timeline { align-items: stretch; }
   .patterns { grid-auto-columns: min(72vw, 18rem); }
   .patterns::-webkit-scrollbar { display: none; }
   .patterns > .pattern { scroll-snap-align: start; }
@@ -1588,9 +1589,7 @@ td:first-child { width: 34%; font-weight: 700; color: var(--indigo); font-varian
   #drumul .tl-item { scroll-snap-align: start; padding: 3.5rem 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); }
   #drumul .tl-item::before { left: 1rem; top: .9rem; }
   #drumul .tl-item::after { display: none; }
-  .sign-steps { grid-auto-columns: min(66vw, 16rem); gap: .75rem; }
-  .sign-steps li { scroll-snap-align: start; position: static; padding: 1rem 1.1rem 1.1rem; }
-  .sign-steps li::before { position: static; margin-bottom: .6rem; }
+  /* v241 (X7): pașii semnării, unul sub altul și pe telefon */
   .faq-group > .toggles { grid-auto-columns: 86%; margin-inline: .9rem; scroll-padding-inline: 0; }
   .faq-group > .toggles > .toggle { scroll-snap-align: start; border: 1px solid var(--line); border-radius: var(--radius-md); padding: .9rem 1rem 1rem; background: var(--paper); }
   .faq-group > .toggles > .toggle > summary { pointer-events: none; padding: 0 0 .5rem; }
@@ -2059,7 +2058,8 @@ html { text-size-adjust: 100%; }
 .problema-cifre { margin-top: clamp(2rem, 4vw, 3rem); }
 @media (max-width: 760px) {
   .section.problema-cu-foto { padding-top: 0; }
-  .problema-banda { position: relative; min-height: 78vw; display: flex; align-items: flex-end; padding-block: 3rem 2.6rem; margin-bottom: 2.5rem; background: rgb(40, 44, 60) center 40% / cover no-repeat; background-image: linear-gradient(0deg, rgba(18, 22, 48, .85) 0, rgba(18, 22, 48, .45) 50%, rgba(18, 22, 48, .05) 100%), url("../img/fundal-foto-dji-mobil.webp"); }
+  .problema-banda { position: relative; min-height: 78vw; display: flex; align-items: flex-end; padding-block: 3rem 2.6rem; margin-bottom: 2.5rem; background: rgb(40, 44, 60) center 40% / cover no-repeat; background-image: linear-gradient(0deg, rgba(18, 22, 48, .85) 0, rgba(18, 22, 48, .45) 50%, rgba(18, 22, 48, .05) 100%); }
+  .problema-banda.vede { background-image: linear-gradient(0deg, rgba(18, 22, 48, .85) 0, rgba(18, 22, 48, .45) 50%, rgba(18, 22, 48, .05) 100%), url("../img/fundal-foto-dji-mobil.webp"); }   /* v241 (X3) */
   .problema-banda > .wrap { width: 100%; }
 }
 @media (min-width: 761px) {
@@ -2106,7 +2106,7 @@ html { text-size-adjust: 100%; }
   transition: color .2s, border-color .2s, min-height .3s; }
 .lang-switch:hover, .lang-switch:focus-visible { color: var(--yellow); border-color: var(--yellow); }
 .is-scrolled .lang-switch { min-height: 2.25rem; }
-@media (max-width: 1040px) {
+@media (max-width: 65em) {
   .lang-switch { margin-left: auto; min-height: 2.5rem; min-width: 2.5rem; }
   .lang-switch ~ .header-cta, .is-scrolled .lang-switch ~ .header-cta { margin-left: 0; }
 }
@@ -2147,7 +2147,7 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
 
 /* v229 (Alex): „Cine poate semna”, „Datele tale” și „Tu a cui voce ești?” se închid cu „+” și pe calculator */
 [data-plus-mereu] .plus-tel-rand { display: block; }
-[data-plus-mereu]:not(.plus-tel-deschis) .plus-tel-body { display: none !important; }
+.js [data-plus-mereu]:not(.plus-tel-deschis) .plus-tel-body { display: none !important; }
 .sign-fact[data-plus-mereu] > h3[data-plus-tel-dupa] { cursor: pointer; }
 .sign-fact[data-plus-mereu] .plus-tel-rand { margin-top: -.2rem; }
 .sign-fact[data-plus-mereu] .plus-tel-rand .plus-btn { margin-top: 0; }
@@ -2199,3 +2199,72 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
 .docs-strip .doc .plus-btn:hover, .docs-strip .doc .plus-btn[aria-expanded="true"], .section-dark .docs-strip .doc .plus-btn:hover, .section-dark .docs-strip .doc .plus-btn[aria-expanded="true"] { color: var(--ink); }
 
 /* v236 (Alex): fraza-cheie despre cele două căi (Comisia și Parlamentul European) rămâne la vedere în caseta Comisiei */
+
+/* v241 (X8): căsuța de întrebări și unealta „Sunt vocea…” */
+.intreaba-sursa-sus { display: block; margin-bottom: .25rem; font-size: .92rem; }
+.voce-eroare { margin: .4rem 0 0; color: #a3271a; font-weight: 600; font-size: .9rem; }
+.stats-sursa { margin: .75rem 0 0; font-size: .8rem; opacity: .85; }   /* v241 (X10) */
+@media (max-width: 760px) { :root { --img-ilustratie: url("../img/ilustratie-rfn-1240.webp"); } }   /* v241 (X3) */
+
+/* v241 (X3): libelulele se mișcă prin translate și transform (pe placa grafică), nu prin left/top/margin; aceeași traiectorie */
+.anim .hero-libelula { left: 0; top: 0; animation: zbor-bucla-t 26s cubic-bezier(.45,.05,.35,1) .6s infinite; }
+@keyframes zbor-bucla-t {
+  0%   { translate: calc(var(--hw, 1200px) * -.12) calc(var(--hh, 800px) * .72); opacity: 0; transform: rotate(18deg) scale(.7); }
+  5%   { opacity: 1; }
+  22%  { translate: calc(var(--hw, 1200px) * .28) calc(var(--hh, 800px) * .48); transform: rotate(-6deg) scale(.85); }
+  36%  { translate: calc(var(--hw, 1200px) * .46) calc(var(--hh, 800px) * .58); transform: rotate(10deg) scale(.9); }
+  52%  { translate: calc(var(--hw, 1200px) * .70) calc(var(--hh, 800px) * .30); transform: rotate(-12deg) scale(.95); opacity: 1; }
+  66%  { translate: calc(var(--hw, 1200px) * 1.12) calc(var(--hh, 800px) * .12); transform: rotate(-20deg) scale(1); opacity: 0; }
+  100% { translate: calc(var(--hw, 1200px) * 1.12) calc(var(--hh, 800px) * .12); opacity: 0; }
+}
+.libelula-trece { left: 0; }
+.libelula-trece.invers { transform: none; scale: -1 1; }
+.libelula-trece.zboara { animation: trece-x 12s cubic-bezier(.45,.05,.35,1) 1 forwards, trece-y 12s cubic-bezier(.45,.05,.35,1) 1 forwards; }
+.libelula-trece.invers.zboara { animation-name: trece-x-invers, trece-y; }
+@keyframes trece-x { 0% { translate: -10vw 0; } 100% { translate: 108vw 0; } }
+@keyframes trece-x-invers { 0% { translate: 108vw 0; } 100% { translate: -10vw 0; } }
+@keyframes trece-y { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: .95; } 35% { transform: translateY(-6vh); } 60% { transform: translateY(4vh); } 90% { opacity: .95; } 100% { opacity: 0; transform: translateY(-10vh); } }
+
+/* v241 (X2): accesibilitate */
+:focus-visible { box-shadow: 0 0 0 2px var(--paper); }   /* contur dublu: negru în afară, alb lângă element; se vede pe orice fundal */
+.plus-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }
+.on-dark .plus-btn:focus-visible, .site-header .plus-btn:focus-visible, .site-footer .plus-btn:focus-visible, .section-dark .plus-btn:focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 2px var(--ink); }
+.on-dark :focus-visible, .site-header :focus-visible, .site-footer :focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+.site-header:focus-within { transform: none !important; }
+@media (max-width: 760px) { html { scroll-padding-bottom: 6rem; } }
+.foto-credit-banda:focus-within { opacity: 1 !important; --credit-o: 1; }
+.section-rail:not(.is-shown) { visibility: hidden; }
+.nav .has-sub.sub-inchis > .nav-sub { display: none !important; }
+#problema .problema-banda .eyebrow { text-shadow: 0 0 2px rgba(10, 12, 32, .9), 0 1px 8px rgba(10, 12, 32, .75), 0 0 18px rgba(10, 12, 32, .55); }
+@media (max-width: 760px) { .quote-band.quote-band-foto cite { color: var(--paper); } }
+.sign-bar { container-type: inline-size; }
+@container (max-width: 21em) { .sign-bar-count { display: none !important; } }
+#drumul .tl-item h3, .ambassador h4, .ambassador p { overflow-wrap: anywhere; hyphens: auto; }
+.ambassador > div { min-width: 0; }
+/* v241 (X2): siglele din primul ecran stau în HTML după butoane (ordinea Tab urmează ce se vede pe telefon); pe calculator rămân sub titlu */
+@media (min-width: 761px) { .hero-inner > .eyebrow, .hero-inner > h1 { order: -2; } .hero-inner > .hero-partners { order: -1; } }
+
+/* v241 (X16): așezare și navigare */
+.js #intrebari .faq-toate.deschis ~ .faq-una, .js #intrebari:has(.faq-toate.deschis) .faq-una { display: none; }
+@media (max-height: 500px) and (pointer: coarse) and (max-width: 1100px) { .sign-bar { display: flex; } }
+body.has-sign-bar .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) {
+  .back-strip { width: calc(100% - 1.5rem); max-height: 40vh; overflow: auto; padding: .7rem 2.6rem .7rem .9rem; font-size: .9rem; }
+  .back-strip .back-text { margin-bottom: .4rem; }
+  .back-strip .share-row { gap: .5rem; }
+  .back-strip .back-voice { margin-top: .4rem; }
+  .back-close { min-width: 44px; min-height: 44px; top: 0; right: 0; }
+  .band-castig .gains { grid-auto-columns: min(80%, 19rem); }
+}
+.sup-name { max-height: none; overflow: visible; }
+@media (min-width: 761px) { .keeps-cards .keep:has(> .plus-btn[aria-expanded="true"]), .keeps-cards .keep:has(.plus-btn[aria-expanded="true"]) { grid-column: 1 / -1; } }
+.sheet-toggle { min-height: 44px; }
+@media (max-width: 760px) { .site-header .header-cta, .site-header .lang-switch { min-height: 44px; } }
+.share-row, .footer-pagina ul, .footer-pagina { gap: .5rem .75rem; }
+@media (max-width: 760px) {
+  .lesson-answer, .doc-desc, .chip, .org-rol, .intreaba-nota, .sup-name { font-size: .875rem; }
+  .lesson-where, .doc-pdf, .sup-country, .swipe-count, .tab-btn { font-size: .75rem; }
+}
+html:not(.js) .quote-art-libelula { background-image: url("../img/fundal-zborul-libelulei.webp"); }   /* v241: fără JavaScript, fundalurile se încarcă direct */
+@media (max-width: 760px) { html:not(.js) .problema-banda { background-image: linear-gradient(0deg, rgba(18, 22, 48, .85) 0, rgba(18, 22, 48, .45) 50%, rgba(18, 22, 48, .05) 100%), url("../img/fundal-foto-dji-mobil.webp"); } }
+@media (max-width: 760px) { .steps.steps-4 > .step > .step-text { grid-column: 1; } }   /* v241 (X16): cifra pasului nu se mai suprapune peste titlu după „+” */

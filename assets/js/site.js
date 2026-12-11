@@ -12,7 +12,11 @@
   }
   w._deschide = function () { seteaza(true); };
   seteaza(false);
-  b.addEventListener('click', function () { seteaza(!w.classList.contains('deschis')); });
+  b.addEventListener('click', function () {
+    var d = !w.classList.contains('deschis'); seteaza(d);
+    // v241 (X16): la deschidere, prima temă se deschide singură
+    if (d) { var g = w.querySelector('details.faq-group'); if (g && !w.querySelector('details.faq-group[open]')) g.open = true; }
+  });
   function dinAdresa() {
     var id = decodeURIComponent((location.hash || '').slice(1));
     var t = id && document.getElementById(id);
@@ -27,6 +31,27 @@ var RFN_EN = document.documentElement.lang === 'en';
 function T(ro, en) { return RFN_EN ? en : ro; }
 // v169 (T79): „de” după numerale (1 596 de semnături, 1 413 semnături); în engleză, nimic
 function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de ' : ''; }
+// v241 (X2): anunțuri pentru cititoarele de ecran (de exemplu „Link copiat”)
+function rfnAnunta(t) {
+  var s = document.getElementById('rfn-anunt');
+  if (!s) { s = document.createElement('p'); s.id = 'rfn-anunt'; s.className = 'sr-only'; s.setAttribute('role', 'status'); document.body.appendChild(s); }
+  s.textContent = ''; setTimeout(function () { s.textContent = t; }, 60);
+}
+// v241 (X2): în carusele, cartonașul cu focus vine întreg pe ecran; submeniurile din antet se închid cu Escape
+(function () {
+  document.addEventListener('focusin', function (e) {
+    var c = e.target.closest && e.target.closest('.docs > *, .faq-group > .toggles > *, .faq-teme > *, .rights > *, .keeps-cards > *, .steps-4 > *, .gains > *, #drumul .timeline > *, .patterns > *');
+    if (c && window.matchMedia('(max-width: 760px)').matches) c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    Array.prototype.forEach.call(document.querySelectorAll('.nav .has-sub'), function (li) { if (li.matches(':hover') || li.contains(document.activeElement)) li.classList.add('sub-inchis'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.nav .has-sub'), function (li) {
+    li.addEventListener('mouseleave', function () { li.classList.remove('sub-inchis'); });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove('sub-inchis'); });
+  });
+})();
 (function () {
   'use strict';
   var header = document.getElementById('antet');
@@ -90,6 +115,8 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     menu.addEventListener('click', function (e) {
       if (e.target.closest('a')) closeMenu();
     });
+    // v241 (X2): meniul se închide când focusul iese din el
+    menu.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) closeMenu(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
     });
@@ -134,6 +161,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
       bara.classList.toggle('is-visible', vizibila);
       bara.setAttribute('aria-hidden', vizibila ? 'false' : 'true');
       Array.prototype.forEach.call(bara.querySelectorAll('a, button'), function (el) { el.tabIndex = vizibila ? 0 : -1; });
+      bara.inert = !vizibila;   // v241 (X2)
       document.body.classList.toggle('has-sign-bar', vizibila);
       // v151 (S2): în secțiunea „Semnează”, butonul barei duce direct la formularul Comisiei
       if (bara._direct !== langaSemnare) {
@@ -188,7 +216,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
       deschis = !deschis;
       btn.setAttribute('aria-expanded', deschis ? 'true' : 'false');
       if (cuPlus) { btn.textContent = deschis ? '−' : '+'; btn.setAttribute('aria-label', deschis ? T('Arată mai puține', 'Show fewer') : textInchis); }
-      else btn.textContent = deschis ? T('Arată mai puține', 'Show fewer') : textInchis;
+      else btn.textContent = deschis ? (lista.getAttribute('data-un-rand-mai-putin') || T('Arată mai puține', 'Show fewer')) : textInchis;   // v241 (X12)
       aseaza();
       if (!deschis) lista.scrollIntoView({ block: 'nearest' });
       try { window.dispatchEvent(new Event('resize')); } catch (e) {}   // v153: fotografia din bandă se potrivește noii înălțimi
@@ -246,8 +274,8 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
   Array.prototype.forEach.call(document.querySelectorAll('[data-plus]'), function (bloc) {
     var corpuri = Array.prototype.filter.call(bloc.querySelectorAll('.plus-body'), function (el) { return el.closest('[data-plus]') === bloc; });
     if (!corpuri.length) return;
-    var titlu = bloc.querySelector('.step-title, h3, .lesson-rule, .gain-title, .doc-title') || bloc.querySelector('.lead');
-    bloc._plusNume = ((bloc.querySelector('h3, .lesson-rule, .gain-title, .doc-title') || {}).textContent || T('acest text', 'this text')).trim().replace(/:$/, '');
+    var titlu = bloc.querySelector('.step-title, h3, h4, .lesson-rule, .gain-title, .doc-title') || bloc.querySelector('.lead');
+    bloc._plusNume = ((bloc.querySelector('h3, h4, .lesson-rule, .gain-title, .doc-title') || {}).textContent || T('acest text', 'this text')).trim().replace(/:$/, '');
     bloc._plusEticheta = bloc.getAttribute('data-plus-eticheta') || '';   // v169 (T82)
     bloc._plusCorpuri = corpuri;
     var ids = corpuri.map(function (el) { if (!el.id) el.id = 'plus-' + (++n); return el.id; });
@@ -312,10 +340,15 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
   var io = new IntersectionObserver(function (intrari) {
     intrari.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  // v241 (X3): întâi toate citirile (poziții), apoi toate scrierile, ca browserul să nu recalculeze pagina la fiecare element
+  var deAscuns = [];
   Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
     if (el.closest('.hero') || el.closest('[hidden]')) return;
-    var r = el.getBoundingClientRect();
-    if (r.top < innerHeight) return; // deja pe ecran: nu-l ascundem
+    if (el.getBoundingClientRect().top < innerHeight) return; // deja pe ecran: nu-l ascundem
+    deAscuns.push([el, i]);
+  });
+  deAscuns.forEach(function (x) {
+    var el = x[0], i = x[1];
     el.classList.add('reveal');
     // v175 (D15): pe fotografii, textul apare la fel peste tot, fără întârzieri diferite
     el.style.transitionDelay = el.closest('.quote-band-foto, .banda-foto') ? '0s' : ((i % 5) * 0.06) + 's';
@@ -401,6 +434,8 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
 
   // libelula trece din când în când prin site (după prima pagină), la 35–70 de secunde
   var hero = document.querySelector('.hero'), sursa = document.querySelector('.hero-libelula');
+  // v241 (X3): mărimea primului ecran, pentru traiectoria libelulei
+  if (hero) { var dimHero = function () { hero.style.setProperty('--hw', hero.offsetWidth + 'px'); hero.style.setProperty('--hh', hero.offsetHeight + 'px'); }; dimHero(); addEventListener('resize', dimHero); }
   if (hero && sursa) {
     var trece = sursa.cloneNode(true);
     trece.className = 'libelula-trece libelula-aripi'; trece.setAttribute('aria-hidden', 'true');
@@ -469,7 +504,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
       var nb = document.createElement('button');
       nb.type = 'button'; nb.className = 'tab-next';
       nb.textContent = panouri[j].getAttribute('data-tab') + ' →';
-      nb.addEventListener('click', function () { arata(j, true); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      nb.addEventListener('click', function () { arata(j, true); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (butoane[j]) butoane[j].focus({ preventScroll: true }); });   // v241 (X2)
       p.appendChild(nb);
     });
     box.classList.add('tabs-on');
@@ -562,6 +597,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
   }
   document.body.appendChild(fasie);
   fasie.querySelector('.back-close').addEventListener('click', function () { fasie.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fasie.hidden) fasie.hidden = true; });   // v241 (X2)
   function verifica() {
     var t = citeste();
     if (document.visibilityState === 'visible' && t && Date.now() - t > 8000) { scrie(0); fasie.hidden = false; }
@@ -580,7 +616,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
       copy.hidden = false;
       copy.addEventListener('click', function () {
         navigator.clipboard.writeText(url).then(function () {
-          var t = copy.textContent; copy.textContent = T('Link copiat', 'Link copied'); setTimeout(function () { copy.textContent = t; }, 2000);
+          var t = copy.textContent; copy.textContent = T('Link copiat', 'Link copied'); rfnAnunta(copy.textContent); setTimeout(function () { copy.textContent = t; }, 2000);
         }).catch(function () {});
       });
     }
@@ -624,11 +660,13 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     b.setAttribute('aria-controls', 'foaie-sectiuni'); b.setAttribute('aria-expanded', 'false');
     b.innerHTML = '<span aria-hidden="true">☰</span>'; b.setAttribute('aria-label', T('Secțiunile paginii', 'Page sections')); b.title = T('Secțiunile paginii', 'Page sections');
     bar.insertBefore(b, bar.firstChild);
-    var inchide = function () { sheet.hidden = true; b.setAttribute('aria-expanded', 'false'); };
-    b.addEventListener('click', function () { var d = sheet.hidden; sheet.hidden = !d; b.setAttribute('aria-expanded', d ? 'true' : 'false'); });
-    sheet.addEventListener('click', function (e) { if (e.target.closest('a')) inchide(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') inchide(); });
-    document.addEventListener('click', function (e) { if (!sheet.hidden && !sheet.contains(e.target) && !b.contains(e.target)) inchide(); });
+    // v241 (X2): la deschidere, focusul intră în foaie; la Escape revine pe ☰; foaia se închide când focusul iese din ea
+    var inchide = function (focus) { if (sheet.hidden) return; sheet.hidden = true; b.setAttribute('aria-expanded', 'false'); if (focus) b.focus(); };
+    b.addEventListener('click', function () { var d = sheet.hidden; sheet.hidden = !d; b.setAttribute('aria-expanded', d ? 'true' : 'false'); if (d) { var f = sheet.querySelector('a'); if (f) f.focus(); } });
+    sheet.addEventListener('click', function (e) { if (e.target.closest('a')) inchide(false); });
+    sheet.addEventListener('focusout', function (e) { if (e.relatedTarget && !sheet.contains(e.relatedTarget) && e.relatedTarget !== b) inchide(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') inchide(true); });
+    document.addEventListener('click', function (e) { if (!sheet.hidden && !sheet.contains(e.target) && !b.contains(e.target)) inchide(false); });
   }
   // în antet, după o apăsare, lista de la „Oamenii” se închide (altfel rămâne deschisă cât timp linkul are focusul)
   Array.prototype.forEach.call(document.querySelectorAll('.nav a'), function (a) {
@@ -848,10 +886,15 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
 
   function randuri(text, maxLat, marime) {
     ctx.font = '700 ' + marime + 'px ' + FD;
-    var cuv = text.split(' '), r = [], cur = '';
+    // v241 (X8): un cuvânt prea lung, cu cratime, se rupe la cratimă
+    var cuv = [], r = [], cur = '';
+    text.split(' ').forEach(function (w) {
+      if (w.indexOf('-') > 0 && ctx.measureText(w).width > maxLat) { var p = w.split('-'); p.forEach(function (x, k) { cuv.push({ t: k < p.length - 1 ? x + '-' : x, lipit: k > 0 }); }); }
+      else cuv.push({ t: w, lipit: false });
+    });
     for (var i = 0; i < cuv.length; i++) {
-      var t = cur ? cur + ' ' + cuv[i] : cuv[i];
-      if (ctx.measureText(t).width <= maxLat || !cur) cur = t; else { r.push(cur); cur = cuv[i]; }
+      var t = cur ? cur + (cuv[i].lipit ? '' : ' ') + cuv[i].t : cuv[i].t;
+      if (ctx.measureText(t).width <= maxLat || !cur) cur = t; else { r.push(cur); cur = cuv[i].t; }
     }
     if (cur) r.push(cur);
     var lat = Math.max.apply(null, r.map(function (x) { return ctx.measureText(x).width; }));
@@ -928,6 +971,11 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     zoom.value = st.poz[st.mod].z;
     cv.classList.toggle('is-profil', st.mod === 'profil');
     txt.value = textPostare();
+    // v241 (X2): previzualizarea își descrie imaginea; e oprire Tab doar când există o poză de mutat
+    cv.tabIndex = arePoza ? 0 : -1;
+    cv.setAttribute('aria-label', T('Previzualizare: ', 'Preview: ') + (st.mod === 'profil' ? T('poză de profil', 'profile picture') : (st.format === 'story' ? 'story' : T('postare', 'post'))) +
+      T(' cu textul „Sunt vocea ', ' with the text ‘I am the voice of ') + locul() + T('”', '’') + (aSemnat() ? T(' și „Am semnat”', ' and ‘I signed’') : '') +
+      (arePoza ? T('. Trage poza ca s-o muți; cu tastatura, folosește săgețile.', '. Drag the photo to move it; with the keyboard, use the arrow keys.') : '.'));
     desen();
   }
 
@@ -942,8 +990,12 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
   inPoza.addEventListener('change', function () {
     var f = inPoza.files && inPoza.files[0]; if (!f) return;
     var mod = st.mod, i = new Image(), url = URL.createObjectURL(f);
+    // v241 (X8): mesaj când fișierul ales nu e o imagine
+    var err = sec.querySelector('.voce-eroare');
+    if (!err) { err = document.createElement('p'); err.className = 'voce-eroare'; err.setAttribute('role', 'alert'); err.hidden = true; inPoza.closest('label, div').insertAdjacentElement('afterend', err); }
+    err.hidden = true; err.textContent = '';
     i.onload = function () { st.poza[mod] = i; st.ultima[mod] = null; st.poz[mod] = { z: 1, x: 0, y: 0 }; stare(); };
-    i.onerror = function () { URL.revokeObjectURL(url); };
+    i.onerror = function () { URL.revokeObjectURL(url); err.textContent = T('Fișierul ales nu este o imagine. Alege o fotografie (JPG sau PNG).', 'The file you chose is not an image. Choose a photo (JPG or PNG).'); err.hidden = false; };
     i.src = url; inPoza.value = '';
   });
   fara.addEventListener('click', function () {
@@ -997,7 +1049,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
   if (poateTrimite) btnImg.textContent = T('Trimite imaginea', 'Share the image');
   var cop = document.getElementById('voce-copiaza');
   cop.addEventListener('click', function () {
-    function ok() { var t = cop.textContent; cop.textContent = T('Text copiat', 'Text copied'); setTimeout(function () { cop.textContent = t; }, 2000); }
+    function ok() { var t = cop.textContent; cop.textContent = T('Text copiat', 'Text copied'); rfnAnunta(cop.textContent); setTimeout(function () { cop.textContent = t; }, 2000); }
     if (navigator.clipboard) navigator.clipboard.writeText(txt.value).then(ok, function () { txt.select(); });
     else { txt.select(); try { document.execCommand('copy'); ok(); } catch (e) {} }
   });
@@ -1037,13 +1089,16 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
 
 // v124: fotografiile din benzi se încarcă doar când banda se apropie de ecran
 (function () {
-  var benzi = Array.prototype.slice.call(document.querySelectorAll('.quote-band-foto, .banda-foto'));
+  var benzi = Array.prototype.slice.call(document.querySelectorAll('.quote-band-foto, .banda-foto, .problema-banda, .quote-art-libelula'));   // v241 (X3)
   if (!benzi.length) return;
-  if (!('IntersectionObserver' in window)) { benzi.forEach(function (b) { b.classList.add('vede'); }); return; }
+  if (!('IntersectionObserver' in window)) { benzi.forEach(function (b) { b.classList.add('vede'); var v = b.querySelector('video[data-poster]'); if (v) v.poster = v.getAttribute('data-poster'); }); return; }
+  // v241 (X3): afișul filmului de final se pune odată cu fundalul; observarea începe după încărcarea paginii (după ilustrația de sus)
+  function vede(el) { el.classList.add('vede'); Array.prototype.forEach.call(el.querySelectorAll('video[data-poster]'), function (v) { if (!v.poster) v.poster = v.getAttribute('data-poster'); }); }
   var io5 = new IntersectionObserver(function (intrari) {
-    intrari.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vede'); io5.unobserve(e.target); } });
+    intrari.forEach(function (e) { if (e.isIntersecting) { vede(e.target); io5.unobserve(e.target); } });
   }, { rootMargin: '900px 0px' });
-  benzi.forEach(function (b) { io5.observe(b); });
+  var porneste5 = function () { benzi.forEach(function (b) { io5.observe(b); }); };
+  if (document.readyState === 'complete') porneste5(); else addEventListener('load', porneste5);
 })();
 // v124: în machetă, formularul de abonare nu trimite nimic până există contul de newsletter
 (function () {
@@ -1089,7 +1144,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     p.appendChild(b); corp.appendChild(p);
     b.addEventListener('click', function () {
       var url = location.origin + location.pathname + '#' + d.id;
-      var spune = function (t) { b.textContent = t; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Copiază linkul'; }, 2500); };
+      var spune = function (t) { b.textContent = t; rfnAnunta(t); clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Copiază linkul'; }, 2500); };
       var rezerva = function () {
         try { history.replaceState(null, '', '#' + d.id); } catch (e) {}
         spune('Linkul e în bara de adrese');
@@ -1135,7 +1190,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
 (function () {
   var mq = window.matchMedia('(max-width: 760px)');
   var redus = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  Array.prototype.forEach.call(document.querySelectorAll('.rights, .keeps-cards, .steps.steps-4, .lessons, .docs-strip .docs, #drumul .timeline, .sign-steps, .faq-group > .toggles, .patterns, .band-castig .gains'), function (r) {
+  Array.prototype.forEach.call(document.querySelectorAll('.rights, .keeps-cards, .steps.steps-4, .lessons, .docs-strip .docs, #drumul .timeline, .faq-group > .toggles, .patterns, .band-castig .gains'), function (r) {
     var items = Array.prototype.slice.call(r.children);
     if (items.length < 2) return;
     var nav = document.createElement('div'); nav.className = 'swipe-nav'; nav.setAttribute('aria-hidden', 'true');
@@ -1305,6 +1360,12 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
     bara.appendChild(b); return b;
   });
   faq.parentNode.insertBefore(bara, faq);
+  // v241 (X2): săgețile, Home și End schimbă tema
+  bara.addEventListener('keydown', function (e) {
+    var i = butoane.indexOf(document.activeElement); if (i < 0) return;
+    var j = e.key === 'ArrowRight' ? (i + 1) % butoane.length : e.key === 'ArrowLeft' ? (i - 1 + butoane.length) % butoane.length : e.key === 'Home' ? 0 : e.key === 'End' ? butoane.length - 1 : -1;
+    if (j < 0) return; e.preventDefault(); alege(grupuri[j], true); butoane[j].focus();
+  });
   // v143: semnul că rândul se trage cu degetul
   // v147: fără text („Glisează…”); se înțelege din mișcarea temelor (Alex, 22.11.2026)
   var nota = { style: {} };
@@ -1332,6 +1393,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
       x.classList.toggle('faq-activ', da);
       butoane[k].classList.toggle('is-on', da);
       butoane[k].setAttribute('aria-selected', da ? 'true' : 'false');
+      butoane[k].tabIndex = da ? 0 : -1;   // v241 (X2)
       if (da && mq.matches) x.open = true;
     });
     if (deLaOm) { var r = g.querySelector('.toggles'); if (r) r.scrollLeft = 0; var bi = butoane[grupuri.indexOf(g)]; bara.scrollTo({ left: bi.offsetLeft - 16, behavior: 'smooth' }); }
@@ -1460,7 +1522,7 @@ function deNr(n) { return !RFN_EN && n >= 20 && (n % 100 === 0 || n % 100 >= 20)
   var text = (sh && sh.getAttribute('data-share-text')) || '';
   var tel = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
   var et = b.textContent;
-  function copiat() { b.textContent = T('Linkul a fost copiat', 'Link copied'); setTimeout(function () { b.textContent = et; }, 2500); }
+  function copiat() { b.textContent = T('Linkul a fost copiat', 'Link copied'); rfnAnunta(b.textContent); setTimeout(function () { b.textContent = et; }, 2500); }
   function copiazaVechi() {
     var t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
     document.body.appendChild(t); t.select();
@@ -1546,7 +1608,8 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
   var ai = (box.getAttribute('data-ai') || '').trim(), nota = box.querySelector('.intreaba-nota');
   if (ai) nota.textContent = nota.getAttribute('data-nota-ai');
   var ix = null, inc = null;
-  function incarca() { if (!inc) inc = fetch(T('assets/data/intrebari-baza.json', '../assets/data/intrebari-baza-en.json')).then(function (r) { return r.json(); }).then(function (b) { ix = rfnIndex(b); return ix; }); return inc; }
+  // v241 (X8): dacă textele nu se încarcă, promisiunea se golește, ca următoarea întrebare să încerce din nou
+  function incarca() { if (!inc) inc = fetch(T('assets/data/intrebari-baza.json', '../assets/data/intrebari-baza-en.json')).then(function (r) { if (!r.ok) throw new Error('baza'); return r.json(); }).then(function (b) { ix = rfnIndex(b); return ix; }); inc.catch(function () { inc = null; }); return inc; }
   inp.addEventListener('focus', incarca, { once: true });
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function docDe(id) { var d = ix.baza.docs; for (var i = 0; i < d.length; i++) if (d[i].id === id) return d[i]; return null; }
@@ -1565,6 +1628,7 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
     if (!sum) { location.hash = '#intrebari'; return; }
     var fw = document.getElementById('faq-toate'); if (fw && fw._deschide && fw.contains(sum)) fw._deschide();
     var grup = sum.closest('.faq-group'); if (grup && !grup.open) grup.open = true;
+    if (grup && window.matchMedia('(max-width: 760px)').matches) { var bt = document.querySelector('.faq-tema[aria-controls="' + grup.id + '"]'); if (bt && bt.getAttribute('aria-selected') !== 'true') bt.click(); }   // v241 (X16)
     var det = sum.closest('details'); if (det) det.open = true;
     sum.scrollIntoView({ behavior: 'smooth', block: 'center' }); sum.focus && sum.focus();
   }
@@ -1585,7 +1649,8 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
     if (mesaj) rez.appendChild(el('p', 'intreaba-mesaj', mesaj));
     if (!hits.length) { rez.appendChild(el('p', 'intreaba-mesaj', T('Nu am găsit nimic potrivit. Încearcă alte cuvinte sau uită-te în întrebările de mai jos.', 'We found nothing that matches. Try other words or look at the questions below.'))); return; }
     var ul = el('ul', 'intreaba-lista');
-    hits.forEach(function (ch) { var li = el('li'); li.appendChild(el('p', 'intreaba-extras', ch.d === 'faq' ? taie(ch.t.slice(ch.q.length).trim(), 0, 230) : extras(ch.t, q))); li.appendChild(link(ch)); ul.appendChild(li); });
+    // v241 (X8): la întrebările frecvente, întâi întrebarea, apoi extrasul răspunsului
+    hits.forEach(function (ch) { var li = el('li'); if (ch.d === 'faq') { var s = link(ch); s.classList.add('intreaba-sursa-sus'); li.appendChild(s); li.appendChild(el('p', 'intreaba-extras', taie(ch.t.slice(ch.q.length).trim(), 0, 230))); } else { li.appendChild(el('p', 'intreaba-extras', extras(ch.t, q))); li.appendChild(link(ch)); } ul.appendChild(li); });
     rez.appendChild(ul);
   }
   function arataRaspuns(r) {
@@ -1604,7 +1669,12 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
     return T('Asistentul nu poate răspunde acum. Iată pasajele care se potrivesc:', 'The assistant cannot answer right now. Here are the passages that match:');
   }
   form.addEventListener('submit', function (e) {
-    e.preventDefault(); var q = inp.value.trim(); if (q.length < 3) { inp.focus(); return; }
+    e.preventDefault(); var q = inp.value.trim();
+    var btn = form.querySelector('button[type=submit]');
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    // v241 (X8): mesaj pentru întrebările prea scurte
+    if (q.length < 3) { rez.hidden = false; rez.innerHTML = ''; rez.appendChild(el('p', 'intreaba-mesaj', T('Scrie o întrebare ceva mai lungă.', 'Write a slightly longer question.'))); inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+    inp.removeAttribute('aria-invalid');
     // v196: cât timp caută, se vede o animație (trei puncte și o bară), iar butonul arată „Caut…”.
     rez.hidden = false; rez.innerHTML = '';
     var asteapta = el('div', 'intreaba-asteapta'); asteapta.setAttribute('role', 'status');
@@ -1612,16 +1682,22 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
     asteapta.appendChild(el('span', 'intreaba-mesaj', ai ? T('Caut în textele inițiativei și formulez răspunsul…', 'Searching the initiative’s texts and writing the answer…') : T('Caut…', 'Searching…')));
     asteapta.appendChild(el('span', 'intreaba-bara'));
     rez.appendChild(asteapta);
-    var btn = form.querySelector('button[type=submit]'), txt = btn.textContent;
-    btn.disabled = true; btn.textContent = T('Caut…', 'Searching…'); form.setAttribute('aria-busy', 'true');
-    var gata = function () { btn.disabled = false; btn.textContent = txt; form.removeAttribute('aria-busy'); };
+    // v241 (X2, X8): butonul nu se dezactivează (focusul rămâne pe el); trimiterile repetate se ignoră cât caută
+    var txt = btn.getAttribute('data-txt') || btn.textContent; btn.setAttribute('data-txt', txt);
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = T('Caut…', 'Searching…'); form.setAttribute('aria-busy', 'true');
+    var gata = function () { btn.removeAttribute('aria-disabled'); btn.textContent = txt; form.removeAttribute('aria-busy'); };
     incarca().then(function () {
       var hits = rfnCauta(ix, q, 4);
       if (!ai) { gata(); arataPasaje(q, hits); return; }
-      fetch(ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(RFN_EN ? { q: q, lang: 'en' } : { q: q }) })
+      // v241 (X8): după 12 secunde fără răspuns, apar pasajele
+      var ctl = window.AbortController ? new AbortController() : null, tmo = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      fetch(ai, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(RFN_EN ? { q: q, lang: 'en' } : { q: q }), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) return r.json().then(function (j) { throw j; }, function () { throw {}; }); return r.json(); })
-        .then(function (r) { gata(); arataRaspuns(r); })
-        .catch(function (e) { gata(); arataPasaje(q, hits, mesajLimita(e || {})); });
+        .then(function (r) { clearTimeout(tmo); gata(); arataRaspuns(r); })
+        .catch(function (e) { clearTimeout(tmo); gata(); arataPasaje(q, hits, mesajLimita(e && e.eroare ? e : {})); });
+    }, function () {
+      gata(); rez.innerHTML = ''; rez.hidden = false;
+      rez.appendChild(el('p', 'intreaba-mesaj', T('Nu am putut încărca textele. Verifică legătura la internet și încearcă din nou.', 'We could not load the texts. Check your internet connection and try again.')));
     });
   });
 })();
@@ -1629,6 +1705,19 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
 // v220: comutatorul de limbă păstrează locul din pagină (secțiunile și întrebările au aceleași id-uri în română și în engleză)
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('a[data-lang-switch]'), function (a) {
-    a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+    a.addEventListener('click', function () {
+      // v241 (X16): fără ancoră (sau cu una care nu mai e pe ecran), duce la secțiunea afișată acum
+      var baza = a.getAttribute('href').split('#')[0], h = location.hash, t = h && document.getElementById(decodeURIComponent(h.slice(1)));
+      var peEcran = t && (function (r) { return r.bottom > 0 && r.top < innerHeight; })(t.getBoundingClientRect());
+      var cur = document.querySelector('.section-rail .rail-link.is-current');
+      if (peEcran) a.href = baza + h; else if (cur && scrollY > 200) a.href = baza + '#' + cur.getAttribute('data-sec'); else a.href = baza;
+    });
   });
+})();
+
+// v241 (X16): linkurile directe spre „Semnează” și „Sunt vocea…” se recorectează după ce antetul își stabilește înălțimea
+(function () {
+  var h = location.hash; if (h !== '#semneaza' && h !== '#voce') return;
+  var t = document.getElementById(h.slice(1)); if (!t) return;
+  addEventListener('load', function () { setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 120); });
 })();

@@ -2165,7 +2165,7 @@ html:not(.faq-strans-js) .faq-toate-rand { display: none; }
 #intrebari .faq-una + .faq-toate-rand { margin-top: -.25rem; }
 
 /* v230 (Alex): primul ecran: propunerea și fraza despre textul final la vedere; cele două drumuri, sub „+” */
-.hero-text .plus-tel-rand { margin: -.35rem 0 0; }
+.hero-text .plus-tel-rand { margin: .9rem 0 0; }   /* v256 (H1): sub lista cu bife, nu lipit de ea */
 .hero-text .plus-tel-body { margin-top: .6rem; }
 .hero .hero-text .plus-btn { color: var(--paper); }
 .hero .hero-text .plus-btn:hover, .hero .hero-text .plus-btn[aria-expanded="true"] { color: var(--ink); }
@@ -2274,3 +2274,6 @@ html:not(.js) .quote-art-libelula { background-image: url("../img/fundal-zborul-
 .hero-fapte { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .45rem; max-width: 46ch; font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.45; }
 .hero-fapte li { position: relative; padding-left: 1.6em; }
 .hero-fapte li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--yellow); font-weight: 700; }
+
+/* v256 (H2): pe ecrane înguste, în rândul titlu + imagine, fără marginea de sub titlu (rămâne doar distanța rândului) */
+@media (max-width: 899px) { .head-row > .section-head { margin-bottom: 0; } }

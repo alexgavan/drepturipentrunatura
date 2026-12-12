@@ -1722,3 +1722,16 @@ if (typeof module !== 'undefined') module.exports = { rfnTok: rfnTok, rfnIndex: 
   var t = document.getElementById(h.slice(1)); if (!t) return;
   addEventListener('load', function () { setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 120); });
 })();
+// v256 → v257 (U1): „#sus” nu rămâne în adresă (sigla, „Acasă”, butonul „Sus”); celelalte ancore rămân.
+(function () {
+  function curata() {
+    if (location.hash !== '#sus') return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  addEventListener('hashchange', curata);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#sus"]');
+    if (a) setTimeout(curata, 0);
+  });
+  if (location.hash === '#sus') addEventListener('load', function () { setTimeout(curata, 200); });
+})();
